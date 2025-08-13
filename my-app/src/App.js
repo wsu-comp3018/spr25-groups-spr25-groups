@@ -1,13 +1,11 @@
 import './App.css';
 import AudioVisualiser from "./Audio/AudioVisualisation";
-import {useState} from "react";
 
 function App() {
-    const [audioEl, setAudioEl] = useState(null);
 
     return (
         <div className="App">
-            <AudioVisualiser audioPath={"/audio-test/audiotestPiano.mp3"}/>
+            <AudioVisualiser audioPath={"/audio-test/audiotestAlex.mp3"}/>
         </div>
     );
 }
