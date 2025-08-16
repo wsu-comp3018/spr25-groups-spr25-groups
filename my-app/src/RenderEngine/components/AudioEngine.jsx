@@ -1,5 +1,5 @@
-import {useEffect, useState} from "react";
-import {createRealTimeBpmProcessor, getBiquadFilter} from "realtime-bpm-analyzer";
+import {useEffect} from "react";
+import {createRealTimeBpmProcessor} from "realtime-bpm-analyzer";
 
 export default function AudioEngine({audioSource, audioRef, mediaStreamRef, audioContextRef, setRealTimeAnalyserNode}) {
 
@@ -12,9 +12,6 @@ export default function AudioEngine({audioSource, audioRef, mediaStreamRef, audi
             // create MediaElementNode
             const source = audioContext.createMediaElementSource(audioRef.current);
 
-            // create lowpass for BPM detector
-            const lowpass = getBiquadFilter(audioContext);
-
             // set realTimeNode state, so it updates in 'visualiser'
             const realTimeAnalyserNode = await createRealTimeBpmProcessor(audioContext,
                 {
@@ -23,7 +20,6 @@ export default function AudioEngine({audioSource, audioRef, mediaStreamRef, audi
                 });
 
             // connect lowpass to BPM detector
-            source.connect(lowpass).connect(realTimeAnalyserNode);
             source.connect(realTimeAnalyserNode);
 
             setRealTimeAnalyserNode(realTimeAnalyserNode);

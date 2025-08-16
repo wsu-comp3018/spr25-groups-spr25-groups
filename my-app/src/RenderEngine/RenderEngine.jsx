@@ -30,7 +30,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
 
     useEffect(() => {
         lyricParserRef.current = new Liricle();
-        lyricParser({lyricParserRef, lyricSource: "/lyrics/wait-a-minute.lrc", lineRef});
+        lyricParser({lyricParserRef, lyricSource: lyricsSource, lineRef});
         const lyricInstance = lyricParserRef.current;
 
         const canvas = canvasRef.current;
@@ -64,14 +64,16 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
                 inactivity = offset - lineRef.current.time;
             }
 
-            canvasContext.drawImage(visualiserRef.current, 0, 0, canvas.width, canvas.height);
+            canvasContext.drawImage(visualiserRef.current, 0, 0, rect.width, rect.height);
 
             if (lineRef.current !== null && inactivity < 4) {
                 inactivity = 0;
                 canvasContext.textAlign = "center";
                 canvasContext.fillStyle = "white";
-                canvasContext.font = "60px Arial";
-                canvasContext.fillText(lineRef.current.text, canvas.width / 2, canvas.height / 2);
+                canvasContext.strokeStyle= "black";
+                canvasContext.font = "80px 'Fuzzy Bubbles'";
+                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height - 40 );
+                canvasContext.strokeText(lineRef.current.text, rect.width / 2, rect.height - 40);
             }
             requestAnimationFrame(draw);
         }
