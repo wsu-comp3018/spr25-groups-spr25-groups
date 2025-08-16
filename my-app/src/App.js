@@ -1,11 +1,12 @@
 import './App.css';
-import AudioVisualiser from "./Audio/AudioVisualisation";
+import RenderEngine from "./RenderEngine/RenderEngine";
 
 function App() {
 
     return (
         <div className="App">
-            <AudioVisualiser audioPath={"/audio-test/audiotestAlex.mp3"}/>
+            <RenderEngine audioSource="/audio-test/willowWait.mp3" lyricsSource="/lyrics/wait-a-minute.lrc"
+                          visualiserSource="/visualisers/visualiser1.mp4"/>
         </div>
     );
 }
