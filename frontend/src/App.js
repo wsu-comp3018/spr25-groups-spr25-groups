@@ -1,15 +1,15 @@
-import React from 'react';
-import './styles/App.css';
+import '../../frontend/src/App.css';
+import RenderEngine from "../../frontend/src/RenderEngine/RenderEngine";
 
 function App() {
+
     return (
         <div className="App">
-            <header className="App-header">
-                <h1>Welcome to My App</h1>
-                <p>This is a simple React application.</p>
-            </header>
+            <RenderEngine audioSource="/audio-test/countingstars.mp3" lyricsSource="/lyrics/countingstars.lrc"
+                          visualiserSource="/visualisers/visualiser3.mp4"/>
         </div>
     );
 }
+
 
 export default App;
