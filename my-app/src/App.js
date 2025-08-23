@@ -5,8 +5,8 @@ function App() {
 
     return (
         <div className="App">
-            <RenderEngine audioSource="/audio-test/willowWait.mp3" lyricsSource="/lyrics/wait-a-minute.lrc"
-                          visualiserSource="/visualisers/visualiser1.mp4"/>
+            <RenderEngine audioSource="/audio-test/countingstars.mp3" lyricsSource="/lyrics/countingstars.lrc"
+                          visualiserSource="/visualisers/visualiser3.mp4"/>
         </div>
     );
 }

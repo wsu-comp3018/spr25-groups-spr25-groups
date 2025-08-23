@@ -19,7 +19,7 @@ export default function AudioEngine({audioSource, audioRef, mediaStreamRef, audi
                     stabilizationTime: 20_000,
                 });
 
-            // connect lowpass to BPM detector
+            // connect bpm detector to mediaelementsource (so it can listen to the audio)
             source.connect(realTimeAnalyserNode);
 
             setRealTimeAnalyserNode(realTimeAnalyserNode);

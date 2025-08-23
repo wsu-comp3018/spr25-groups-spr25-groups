@@ -1,7 +1,7 @@
 import {useEffect, useRef} from "react";
 
+// function which returns a video element and connects bpm detector to it
 export default function Visualiser({realtimeAnalyserNode, visualiserSource, visualiserRef}) {
-    const prevTempoRef = useRef(null);
 
     useEffect(() => {
         if (!realtimeAnalyserNode) {
@@ -9,6 +9,9 @@ export default function Visualiser({realtimeAnalyserNode, visualiserSource, visu
         }
         let best;
 
+        // reads the event listener for bpm detector
+        // and finds the 'best candidate' for the current bpm of the audio
+        // then adjusts playback speed
         realtimeAnalyserNode.port.onmessage = (event) => {
             if (event.data.message === 'BPM_STABLE') {
                 let candidates = event.data.data.bpm;
@@ -20,13 +23,10 @@ export default function Visualiser({realtimeAnalyserNode, visualiserSource, visu
                         best = candidate;
                     }
                 })
+
+                // set playback speed
                 visualiserRef.current.playbackRate = best.tempo / 100;
                 console.log(best.tempo);
-            }
-
-            if (prevTempoRef.current !== null && best.tempo !== null && (Math.abs(best.tempo - prevTempoRef.current.tempo)) > 10) {
-                visualiserRef.current.playbackRate = best.tempo/100;
-                prevTempoRef.current = best;
             }
         }
     }, [realtimeAnalyserNode]);

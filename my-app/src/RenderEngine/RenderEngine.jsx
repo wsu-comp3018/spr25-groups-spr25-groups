@@ -4,18 +4,28 @@ import Liricle from "liricle";
 import {lyricParser} from "./components/lyricParser";
 import Visualiser from "./components/Visualiser";
 
+// Render Engine function
+// This function combines the audio, background, visualiser and lyrics all into
+// one video
 export default function RenderEngine({audioSource, backgroundSource, lyricsSource, visualiserSource}) {
+
+    // references to html element
     const audioRef = useRef(null);
     const mediaStreamRef = useRef(null);
     const lyricParserRef = useRef(null);
     const audioContextRef = useRef(null);
+
+    // reference to a particular lyric line
     const lineRef = useRef(null);
     const visualiserRef = useRef(null);
 
+    // state for bpm detector node
+    // used in the dependency array of 'Visualiser.jsx' useEffect function
     const [realtimeAnalyserNode, setRealtimeAnalyserNode] = useState(null);
 
     const canvasRef = useRef(null);
 
+    // play and pause video by clicking
     const onClick = () => {
         if (audioRef.current.paused) {
             audioContextRef.current.resume();
@@ -25,21 +35,34 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             audioRef.current.pause();
             visualiserRef.current.pause();
         }
-
     }
 
+    // function to combine all elements into one video
     useEffect(() => {
+
+        // lyric parser
         lyricParserRef.current = new Liricle();
         lyricParser({lyricParserRef, lyricSource: lyricsSource, lineRef});
         const lyricInstance = lyricParserRef.current;
 
         const canvas = canvasRef.current;
         const canvasContext = canvas.getContext("2d");
+
+        // playback time in seconds
         let offset = 0;
+
+        /*
+        * used to determine how long the lyrics has been on the screen for
+        * */
         let inactivity = 0;
 
+        // device pixel ratio, used to scale up resolution for higher quality monitors
         const dpr = window.devicePixelRatio;
+
+        // get size of actual canvas
         const rect = canvas.getBoundingClientRect();
+
+        // scale pixels based on dpr
         canvas.width = rect.width * dpr;
         canvas.height = rect.height * dpr;
         canvasContext.scale(dpr, dpr);
@@ -48,18 +71,22 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
         canvas.style.height = `${rect.height}px`;
 
         const draw = () => {
+            // checks if audioRef exists, if not keep calling function until it does
             if (!audioRef.current) {
                 requestAnimationFrame(draw);
                 return;
             }
 
+            // if audio has ended, stop rendering
             if (offset === audioRef.current.duration) {
                 return;
             }
 
+            // set offset based on audio's time, then sync it with lyricParser
             offset = audioRef.current.currentTime;
             lyricInstance.sync(offset);
 
+            // set inactivity to how long the lyrics have been on the screen
             if (lineRef.current !== null) {
                 inactivity = offset - lineRef.current.time;
             }

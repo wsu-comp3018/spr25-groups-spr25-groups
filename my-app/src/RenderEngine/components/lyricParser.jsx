@@ -1,3 +1,5 @@
+// lyric parser
+// used to sync audio offset and lrc file
 export function lyricParser({lyricParserRef, lyricSource, lineRef}) {
     lyricParserRef.current.on("load", (data) => {
         console.log("Loaded lyrics: ", data);
