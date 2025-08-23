@@ -1,4 +1,4 @@
-import '../../frontend/src/App.css';
+import '../../frontend/src/styles/App.css';
 import RenderEngine from "../../frontend/src/RenderEngine/RenderEngine";
 
 function App() {
