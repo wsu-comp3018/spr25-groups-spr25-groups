@@ -1,0 +1,52 @@
+# === Node / React ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log
+
+# === Build Output ===
+dist/
+build/
+.cache/
+coverage/
+.tmp/
+out/
+
+# === Environment Files ===
+.env
+.env.*.local
+
+# === Editor / IDE ===
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# === OS Generated ===
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# === Test / Coverage ===
+/coverage
+.nyc_output
+
+# === Logs ===
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Misc ===
+*.tgz
+*.orig
