@@ -1,0 +1,68 @@
+/* =============================================================
+   NOTE: This file (home-responsive.css) comes from the client’s styles.
+   We gave it a try for responsiveness, but it didn’t integrate well
+   with our UI skeleton. For now we are using our own desktop-only CSS.
+
+   Keeping it in /assets for reference and possible later use
+   if we decide to extend into mobile views.
+   ============================================================= */
+
+/* ===== Top‑right menu container ===== */
+#right-menu { margin-left: 10px; }
+#right-menu ul { list-style: none; margin: 0; padding: 0; }
+#right-menu > ul > li { display: inline-block; position: relative; }
+
+/* ===== Top‑level links (e.g., Login / Account) ===== */
+#right-menu > ul > li > a {
+  font-size: 10px; font-weight: 700; color: #ff3f6c; text-decoration: none;
+  display: block; padding: 1.2em 0; transition: color .3s ease;
+}
+#right-menu > ul > li > a:hover { color: #e03e58; }
+
+/* Optional spacing for first item */
+@media only screen and (min-device-width: 1150px) {
+  #right-menu > ul > li > a { font-size: 13px; }
+  #right-menu > ul > li:first-child { margin-right: 15px; }
+}
+
+/* ===== Hover dropdown ===== */
+ul.submenu {
+  position: absolute; left: 0; top: 150%; width: 150px; text-align: left;
+  background: #eee; color: #000; z-index: 9999; opacity: 0; visibility: hidden;
+  transition: all .3s ease; max-height: 210px; overflow-x: hidden; overflow-y: auto;
+  border-radius: 5px; box-shadow: 0 1px 5px #666;
+}
+#right-menu ul li:hover > ul.submenu { top: 90%; opacity: 1; visibility: visible; }
+
+/* Submenu items */
+li.g-submenu-item { padding: 5px 10px !important; cursor: pointer; }
+li.g-submenu-item a {
+  color: #000 !important; display: block; line-height: 25px; font-size: .8em;
+  text-decoration: none; padding-left: 4px;
+}
+li.g-submenu-item:hover { background-color: #fff !important; }
+
+/* ===== Profile/Login capsule ===== */
+.profile { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.profile img { width: 18px; height: 18px; border-radius: 50%; }
+
+/* ===== Optional “Sell On Gemtracks” link style ===== */
+.sellLink { color: #000; font-weight: 700; padding: 1.2em 0; display: block; }
+.sellLink:hover { color: #e03e58; text-decoration: none; }
+
+/* ===== Utility helpers kept for consistency ===== */
+.sub__menu { width: 230px !important; }
+.sub__menu__one__col { border-radius: 5px; border: 1px solid rgba(34,36,38,.15); box-shadow: 0 2px 3px 0 rgb(34 36 38 / 15%); }
+ul.g-menu-item { padding: 10px; }
+ul.g-menu-item:hover, li.g-submenu-item:hover { background-color: #eee !important; }
+
+/* Dropdown scrollbar cosmetics */
+ul.submenu::-webkit-scrollbar { width: 8px; }
+ul.submenu::-webkit-scrollbar-track { border-radius: 8px; background: #eee; }
+ul.submenu::-webkit-scrollbar-thumb { border-radius: 8px; background: #888; }
+
+/* ===== Removed in this desktop-only build =====
+   - Mobile bottom navigation (.gm-topmenu, .gm-menu, .gm-submenu mobile)
+   - Sidebar styles (.gm-sidebar, .gemtracks-sidebar)
+   - Mobile media queries
+   If later required, they can be reintroduced from the original files. */
