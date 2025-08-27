@@ -3,6 +3,7 @@ import AudioEngine from "./components/AudioEngine";
 import Liricle from "liricle";
 import {lyricParser} from "./components/lyricParser";
 import Visualiser from "./components/Visualiser";
+import Background from "./components/Background";
 
 // Render Engine function
 // This function combines the audio, background, visualiser and lyrics all into
@@ -14,6 +15,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
     const mediaStreamRef = useRef(null);
     const lyricParserRef = useRef(null);
     const audioContextRef = useRef(null);
+    const backgroundRef = useRef(null);
 
     // reference to a particular lyric line
     const lineRef = useRef(null);
@@ -51,11 +53,6 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
         // playback time in seconds
         let offset = 0;
 
-        /*
-        * used to determine how long the lyrics has been on the screen for
-        * */
-        let inactivity = 0;
-
         // device pixel ratio, used to scale up resolution for higher quality monitors
         const dpr = window.devicePixelRatio;
 
@@ -71,6 +68,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
         canvas.style.height = `${rect.height}px`;
 
         const draw = () => {
+
             // checks if audioRef exists, if not keep calling function until it does
             if (!audioRef.current) {
                 requestAnimationFrame(draw);
@@ -81,25 +79,33 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             if (offset === audioRef.current.duration) {
                 return;
             }
+            canvasContext.globalCompositeOperation = "copy";
+            canvasContext.fillStyle = "rgba(0,0,0,0)";
+            canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+            canvasContext.globalCompositeOperation = "source-over";
+
+            canvasContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+            canvasContext.clearRect(0, 0, canvas.width, canvas.height);
 
             // set offset based on audio's time, then sync it with lyricParser
             offset = audioRef.current.currentTime;
             lyricInstance.sync(offset);
 
-            // set inactivity to how long the lyrics have been on the screen
-            if (lineRef.current !== null) {
-                inactivity = offset - lineRef.current.time;
+            if (backgroundRef.current) {
+                canvasContext.drawImage(backgroundRef.current, 0, 0, rect.width, rect.height);
+
             }
 
-            canvasContext.drawImage(visualiserRef.current, 0, 0, rect.width, rect.height);
+            if (visualiserRef.current) {
+                canvasContext.drawImage(visualiserRef.current, 0, 0, rect.width, rect.height);
+            }
 
-            if (lineRef.current !== null && inactivity < 4) {
-                inactivity = 0;
+            if (lineRef.current !== null) {
                 canvasContext.textAlign = "center";
                 canvasContext.fillStyle = "white";
-                canvasContext.strokeStyle= "black";
+                canvasContext.strokeStyle = "black";
                 canvasContext.font = "80px 'Fuzzy Bubbles'";
-                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height - 40 );
+                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height - 40);
                 canvasContext.strokeText(lineRef.current.text, rect.width / 2, rect.height - 40);
             }
             requestAnimationFrame(draw);
@@ -119,6 +125,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             <Visualiser realtimeAnalyserNode={realtimeAnalyserNode}
                         visualiserSource={visualiserSource}
                         visualiserRef={visualiserRef}/>
+            <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef}/>
             <canvas ref={canvasRef} className="canvas" onClick={onClick}></canvas>
         </>
     )
