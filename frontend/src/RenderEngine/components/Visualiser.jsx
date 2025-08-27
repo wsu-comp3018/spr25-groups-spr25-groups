@@ -1,4 +1,4 @@
-import {useEffect, useRef} from "react";
+import {useEffect} from "react";
 
 // function which returns a video element and connects bpm detector to it
 export default function Visualiser({realtimeAnalyserNode, visualiserSource, visualiserRef}) {
