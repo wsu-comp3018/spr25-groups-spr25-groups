@@ -71,14 +71,25 @@
     /* Preview frame */
     .preview{aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;background:#111;overflow:hidden}
     .chip{display:inline-block;font-size:11px;padding:5px 8px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);margin:2px}
+
+    
+    /* Lyric section style stuff */
+    .hint {margin-bottom:4px;}
+    .audioPlayer {width:100%;margin:10px 0 16px 0;}
+  
   </style>
+
 </head>
 <body>
   <div class="wrap">
     <!-- =================== Top Bar =================== -->
+    
     <div class="top">
       <div class="brand">
-        <img src="./Logo.jpg" alt="Gemtracks Logo" />
+        <!-- button to link to gemtracks website -->
+        <a href="https://www.gemtracks.com/">
+            <img src="./Logo.jpg" alt="Gemtracks Logo" />
+	    </a>
       </div>
       <!-- Right side menu (desktop only) -->
       <nav id="right-menu">
@@ -116,162 +127,209 @@
     <!-- =================== Upload Section =================== -->
     <div class="card">
       <div class="ch"><b>Upload Media</b>
-        <div class="hint">Add your audio (MP3/WAV) and lyrics (TXT/LRC) to begin.</div>
+        <div class="hint">Please add audio and lyrics to begin.</div>
       </div>
-<!-- this is a demo for the lyric sync, i'm currently trying to integrate it into the ui :) - jarrod   -->
 
-<!DOCTYPE html>
-<html>
-<head>
-  <title>lyrics player</title>
-  
-<!-- temp style stuff-->
-  <style>
-    ody { font-family: sans-serif; }
-    #lyrics {
-      max-height: 200px;
-      overflow-y: auto;
-      border: 1px solid #ccc;
-      padding: 10px;
-    }
-    .line { color: #555; }
-    .active { color: green; font-weight: bold; }
-  </style>
+        <!-- file upload -->
+        <div class="ct" style="margin-top:16px">
+            <div style="margin-bottom:10px">
+                <!-- audio file upload -->
+                <div class="upload">
+                <!-- stuff so that the default button is hidden and it shows a button that looks like style -->
+                <input type="file" id="audioInput" accept="audio/*" hidden>
+                <label for="audioInput" class="btn bS">Upload audio</label>            
+            </div>
 
-</head>
-<body>
-  <h1>lyric demo</h1>
-  
-  <!-- file upload -->
-  <div class="audioElement">
-    <input type="file" id="audioInput" accept="audio/*">
-  </div>
-  
-  <br>
-  <!-- the actual player -->
-  <audio id="player" controls></audio>
-  <br>
-  <br>
-
-  <!-- spot for people to put their lyrics and timestamps-->
-  <textarea id="lrcInput" rows="10" cols="50" placeholder="put lyrics and timestamps here. format: [00:00.00]line 1 lyrics
-[00:01.59]line 2 lyrics 
-(minutes:seconds.hundredths)"></textarea>
-
-  <br>
-  <br>
-  <button id="loadLyrics">load lyrics</button>
-
-  <h2>output</h2>
-  <div id="currentLyric"></div>
-  
-  <script>
-    const player = document.getElementById("player");
-    const lyricsDiv = document.getElementById("lyrics");
-    const currentLyricDiv = document.getElementById("currentLyric");
-    let lyricButton = document.getElementById("loadLyrics")
-    let songInput = document.getElementById('audioInput');
-    let lyricData = [];
-    
-    // as time passes, check time
-    player.addEventListener("timeupdate", () => {
-      // if no lyrics, skip
-      if (!lyricData.length) return;
-      // get time of audio in seconds 
-      const current = player.currentTime;
-
-      // loop through lines and timestamps
-      for (let i = 0; i < lyricData.length; i++) {
-        // if time is greater than or equal to timestamp AND before the next timestamp (basically in between timestamps)
-        if (current >= lyricData[i].timeStamp && (i === lyricData.length - 1 || current < lyricData[i + 1].timeStamp)) {
-          // display the lyric
-          currentLyricDiv.textContent = lyricData[i].lyric;
-          break;
-        }
-      }
-  });
-
-    // get audio fromuser input
-    songInput.addEventListener("change", e => {
-      let file = e.target.files[0];
-      
-      // check if file exists, if so set player src to temp url of file
-      if (file) {
-        player.src = URL.createObjectURL(file);
-      }
-    });
-
-    // parsing lyric input
-    function parseLRC(text) {
-      // each line is timestamped lyric
-      const lines = text.split("\n");
-      const output = [];
-
-      // for each line,
-      for (let i = 0; i < lines.length; i++) {
-        // look for format [00:00.00]text
-        const match = lines[i].match(/\[(\d+):(\d+\.\d+)\](.*)/);
-        
-        if (match) {
-          // convert to a time
-          const minutes = parseInt(match[1], 10);
-          // float to capture miliseconds as well
-          const seconds = parseFloat(match[2]);
-          const timeStamp = (minutes * 60) + seconds;
-          const lyric = match[3].trim();
-          // output the time and lyric
-          output.push({ timeStamp, lyric });
-        }
-      }
-      return output;
-    }
-
-    // load lyrics 
-    // button to load the lyrics
-    lyricButton.addEventListener("click", () => {
-      // read the lyric input section
-      const text = document.getElementById("lrcInput").value;
-      lyricData = parseLRC(text);
-      lyricsDiv.innerHTML = "";
-
-      // for each line,
-      for (let i=0; i < lyricData.length; i++) {
-        const line = lyricData[i];
-
-        // create new element for the line
-        const div = document.createElement("div");
-        // id each line as line-0, line-1 to highlight later
-        div.textContent = line.lyric;
-        div.className = "line";
-        div.id = "line-" + i;
-        lyricsDiv.appendChild(div);
-      }
-    });
-  </script>
-</body>
-</html>
-
-      <!--commented out temporarily
-
-      <div class="ct">
-        <div class="grid2">
-          <div>
-            <div>Audio file</div>
-            <div class="upload" role="button" tabindex="0"><span class="tag">Choose file</span> <span class="hint">Drag & drop supported</span></div>
-          </div>
-          <div>
-            <div>Lyric file</div>
-            <div class="upload" role="button" tabindex="0"><span class="tag">Choose file</span> <span class="hint">TXT or LRC</span></div>
-          </div>
+            <!-- the actual player -->
+            <audio id="player" class="audioPlayer" controls></audio>
+            
+            <div style="margin-bottom:10px">
+                <!-- buttons for adding lyrics-->
+                <input type="text" id="newLyric" placeholder="Type lyric here" class="btn">
+                <button id="markTimestamp" class="btn bS">Mark timestamp & add lyric</button>
+                <button id="exportLRC" class="btn bA">Export LRC</button>
+            </div>
+            
+            <ul id="markedLyrics" style="margin:8px 0 0 0;padding-left:18px"></ul>
+            <!-- spot for people to put their lyrics and timestamps-->
+            <div class="hint">paste LRC or type below (format: <span class="chip">[mm:ss.hh]lyric</span>)</div>
+            <textarea id="lrcInput" rows="8" style="width:100%;border-radius:10px;border:1px solid var(--line);padding:8px"></textarea>
+            <button id="loadLyrics" class="btn bP" >Load lyrics</button>
+            <div style="margin-top:12px">
+                <div class="hint">Current lyric:</div>
+                <div id="currentLyric" class="chip"></div>
+            </div>
         </div>
-        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px">
-          <button class="btn bA">Previous</button>
-          <button class="btn bP">Next</button>
-        </div>
-      </div>
     </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const player = document.getElementById("player");
+            const currentLyricDiv = document.getElementById("currentLyric");
+            let lyricButton = document.getElementById("loadLyrics")
+            let songInput = document.getElementById('audioInput');
+            let lyricData = [];
 
-  -->
+            // as time passes, check time
+            player.addEventListener("timeupdate", () => {
+                // if no lyrics, skip
+                if (!lyricData.length) return;
+                // get time of audio in seconds 
+                const current = player.currentTime;
+
+                // loop through lines and timestamps
+                for (let i = 0; i < lyricData.length; i++) {
+                    // if time is greater than or equal to timestamp AND before the next timestamp (basically in between timestamps)
+                    if (current >= lyricData[i].timeStamp && (i === lyricData.length - 1 || current < lyricData[i + 1].timeStamp)) {
+                        // display the lyric
+                        currentLyricDiv.textContent = lyricData[i].lyric;
+                        break;
+                }
+                }
+            });
+
+            // get audio fromuser input
+            songInput.addEventListener("change", e => {
+                let file = e.target.files[0];
+
+                // check if file exists, if so set player src to temp url of file
+                if (file) {
+                    player.src = URL.createObjectURL(file);
+                }
+            });
+
+            // parsing lyric input
+            function parseLRC(text) {
+                // each line is timestamped lyric
+                const lines = text.split("\n");
+                const output = [];
+
+                // for each line,
+                for (let i = 0; i < lines.length; i++) {
+                    // look for format [00:00.00]text
+                    const match = lines[i].match(/\[(\d+):(\d+\.\d+)\](.*)/);
+                    
+                    if (match) {
+                        // convert to a time
+                        const minutes = parseInt(match[1], 10);
+                        // float to capture miliseconds as well
+                        const seconds = parseFloat(match[2]);
+                        const timeStamp = (minutes * 60) + seconds;
+                        const lyric = match[3].trim();
+                        // output the time and lyric
+                        output.push({ timeStamp, lyric });
+                    }
+                }
+                return output;
+            }
+
+            // load lyrics 
+            // button to load the lyrics
+            lyricButton.addEventListener("click", () => {
+                // read the lyric input section
+                const text = document.getElementById("lrcInput").value;
+                lyricData = parseLRC(text);
+                // clear current lyrics in case theres stuff in there
+                lyricsDiv.innerHTML = "";
+            });
+
+            const markBtn = document.getElementById("markTimestamp");
+            const newLyricInput = document.getElementById("newLyric");
+            const markedLyricsList = document.getElementById("markedLyrics");
+            let markedLyrics = [];
+
+            // rendering the lyrics user marked 
+            function renderMarkedLyrics() {
+                // clear
+                markedLyricsList.innerHTML = "";
+                // go through the lines
+                // create list and add span with the timestamped lyric
+                markedLyrics.forEach((lrcLine, idx) => {
+                    const li = document.createElement("li");
+                    // styling
+                    li.style.display = "flex";
+                    li.style.alignItems = "center";
+                    li.style.gap = "6px";
+
+                    //create span element, add text of lyric and timestamp, add span to list
+                    const textSpan = document.createElement("span");
+                    textSpan.textContent = lrcLine;
+                    li.appendChild(textSpan);
+
+                    // edit button
+                    const editBtn = document.createElement("button");
+                    editBtn.textContent = "Edit";
+                    editBtn.className = "btn b2";
+                    editBtn.style.fontSize = "11px";
+                    editBtn.onclick = function() {
+                        // look for format [00:00.00]text
+                        const match = lrcLine.match(/\[(\d+):(\d+\.\d+)\](.*)/);
+                        // if there is 
+                        if (match) {
+                            // put lyric into input field so the user can change it if they like
+                            const lyric = match[3].trim();
+                            newLyricInput.value = lyric;
+                            //move the audio player to where the timestamp of the lyric was
+                            const minutes = parseInt(match[1], 10);
+                            const seconds = parseFloat(match[2]);
+                            player.currentTime = (minutes * 60) + seconds;
+                        }
+                        // remove hte lyric from list
+                        // user then readds it as the edited version
+                        // render again
+                        markedLyrics.splice(idx, 1);
+                        renderMarkedLyrics();
+                    };
+                    li.appendChild(editBtn);
+
+                    // delete button
+                    const delBtn = document.createElement("button");
+                    delBtn.textContent = "Delete";
+                    delBtn.className = "btn bA";
+                    delBtn.style.fontSize = "11px";
+                    // remove lyric from list and rerender
+                    delBtn.onclick = function() {
+                        markedLyrics.splice(idx, 1);
+                        renderMarkedLyrics();
+                    };
+                    li.appendChild(delBtn);
+
+                    // all the above creates the list with text and buttons, now add
+                    markedLyricsList.appendChild(li);
+                });
+            }
+
+            
+            markBtn.addEventListener("click", () => {
+                // get time and lyric
+                const time = player.currentTime;
+                const lyric = newLyricInput.value.trim();
+                // if nothing, prompt for lyric
+                if (!lyric) {
+                    alert("please enter a lyric");
+                    return;
+                }
+                // convert time to the mm ss hh format (keep 2 digits for all)
+                const minutes = String(Math.floor(time / 60)).padStart(2, "0");
+                const seconds = (time % 60).toFixed(2).padStart(5, "0");
+                const lrcLine = `[${minutes}:${seconds}]${lyric}`;
+                // add new timestamped lyric to marked lyric array
+                markedLyrics.push(lrcLine);
+                // update and clear the input
+                renderMarkedLyrics();
+                newLyricInput.value = "";
+            });
+            
+            // export button
+            const exportBtn = document.getElementById("exportLRC");
+            // on click put lyrics in clipboard (also make everything 1 string and separate by new line )
+            exportBtn.addEventListener("click", () => {
+                const lrcText = markedLyrics.join("\n");
+                navigator.clipboard.writeText(lrcText);
+                alert("copied LRC to clipboard");
+            });
+        });
+    </script>
 
     <!-- =================== Visuals & Templates =================== -->
     <div class="card" style="margin-top:14px">
