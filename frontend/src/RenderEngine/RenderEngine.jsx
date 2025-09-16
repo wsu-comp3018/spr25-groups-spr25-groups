@@ -97,16 +97,28 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             }
 
             if (visualiserRef.current) {
-                canvasContext.drawImage(visualiserRef.current, 0, 0, rect.width, rect.height);
+                const offsetX = (rect.width - rect.width / 1.3)/2;
+
+                canvasContext.drawImage(visualiserRef.current, offsetX, 0, rect.width / 1.3, rect.height);
             }
 
             if (lineRef.current !== null) {
                 canvasContext.textAlign = "center";
                 canvasContext.fillStyle = "white";
                 canvasContext.strokeStyle = "black";
-                canvasContext.font = "80px 'Fuzzy Bubbles'";
-                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height - 40);
-                canvasContext.strokeText(lineRef.current.text, rect.width / 2, rect.height - 40);
+                canvasContext.font = "60px 'Fuzzy Bubbles'";
+
+                // add shadow to text
+                canvasContext.shadowColor = "black";
+                canvasContext.shadowBlur=5;
+                canvasContext.shadowOffsetX = 5;
+                canvasContext.shadowOffsetY = 5;
+
+                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height/2);
+                canvasContext.strokeText(lineRef.current.text, rect.width / 2, rect.height/2);
+
+                // remove shadow afterwards to prevent visualiser from receiving a shadow as well
+                canvasContext.shadowColor = "transparent";
             }
             requestAnimationFrame(draw);
         }
