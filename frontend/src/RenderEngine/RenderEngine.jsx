@@ -4,6 +4,8 @@ import Liricle from "liricle";
 import {lyricParser} from "./components/lyricParser";
 import Visualiser from "./components/Visualiser";
 import Background from "./components/Background";
+import drawBackground from "./components/helper/drawBackground";
+import drawText from "./components/helper/drawText";
 
 // Render Engine function
 // This function combines the audio, background, visualiser and lyrics all into
@@ -19,6 +21,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
 
     // reference to a particular lyric line
     const lineRef = useRef(null);
+
     const visualiserRef = useRef(null);
 
     // state for bpm detector node
@@ -26,6 +29,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
     const [realtimeAnalyserNode, setRealtimeAnalyserNode] = useState(null);
 
     const canvasRef = useRef(null);
+    const contextRef = useRef(null);
 
     // play and pause video by clicking
     const onClick = () => {
@@ -49,6 +53,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
 
         const canvas = canvasRef.current;
         const canvasContext = canvas.getContext("2d");
+        contextRef.current = canvasContext;
 
         // playback time in seconds
         let offset = 0;
@@ -92,8 +97,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             lyricInstance.sync(offset);
 
             if (backgroundRef.current) {
-                canvasContext.drawImage(backgroundRef.current, 0, 0, rect.width, rect.height);
-
+                drawBackground(contextRef, canvasRef, backgroundRef, offset);
             }
 
             if (visualiserRef.current) {
@@ -103,22 +107,9 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             }
 
             if (lineRef.current !== null) {
-                canvasContext.textAlign = "center";
-                canvasContext.fillStyle = "white";
-                canvasContext.strokeStyle = "black";
-                canvasContext.font = "60px 'Fuzzy Bubbles'";
-
-                // add shadow to text
-                canvasContext.shadowColor = "black";
-                canvasContext.shadowBlur=5;
-                canvasContext.shadowOffsetX = 5;
-                canvasContext.shadowOffsetY = 5;
-
-                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height/2);
-                canvasContext.strokeText(lineRef.current.text, rect.width / 2, rect.height/2);
-
-                // remove shadow afterwards to prevent visualiser from receiving a shadow as well
-                canvasContext.shadowColor = "transparent";
+                const x = rect.width/2;
+                const y = rect.width/2;
+                drawText(contextRef, lineRef, x, y, offset);
             }
             requestAnimationFrame(draw);
         }
