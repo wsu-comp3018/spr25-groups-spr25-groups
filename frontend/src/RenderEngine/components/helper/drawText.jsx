@@ -18,7 +18,7 @@ export default function drawText(canvasContextRef, lineRef, x, y, offset) {
 
     if (startTime <= 4) {
         for (let i = 0; i < 3; i++) {
-            canvasContext.fillText(lineRef.current.text, x, y);
+            canvasContext.fillText(lineRef.current.text, x, y/1.05);
         }
     }
     canvasContext.restore();

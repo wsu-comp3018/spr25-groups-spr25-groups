@@ -101,9 +101,9 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             }
 
             if (visualiserRef.current) {
-                const offsetX = (rect.width - rect.width / 1.3)/2;
+                const offsetX = (rect.width - rect.width / 1.4)/2;
 
-                canvasContext.drawImage(visualiserRef.current, offsetX, 0, rect.width / 1.3, rect.height);
+                canvasContext.drawImage(visualiserRef.current, offsetX, 0, rect.width / 1.4, rect.height);
             }
 
             if (lineRef.current !== null) {
