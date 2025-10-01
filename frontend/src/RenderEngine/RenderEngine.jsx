@@ -4,11 +4,13 @@ import Liricle from "liricle";
 import {lyricParser} from "./components/lyricParser";
 import Visualiser from "./components/Visualiser";
 import Background from "./components/Background";
+import Logo from "./components/Logo";
 import drawBackground from "./components/helper/drawBackground";
 import drawText from "./components/helper/drawText";
+import drawLogo from "./components/helper/drawLogo";
 
 // Render Engine function
-// This function combines the audio, background, visualiser and lyrics all into
+// This function combines the audio, background, visualiser, logo and lyrics all into
 // one video
 export default function RenderEngine({audioSource, backgroundSource, lyricsSource, visualiserSource}) {
 
@@ -18,6 +20,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
     const lyricParserRef = useRef(null);
     const audioContextRef = useRef(null);
     const backgroundRef = useRef(null);
+    const logoRef = useRef(null);
 
     // reference to a particular lyric line
     const lineRef = useRef(null);
@@ -106,11 +109,17 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
                 canvasContext.drawImage(visualiserRef.current, offsetX, 0, rect.width / 1.4, rect.height);
             }
 
+            // Draw the GEMTRACKS logo as a watermark (behind text)
+            if (logoRef.current) {
+                drawLogo(contextRef, canvasRef, logoRef, offset);
+            }
+
             if (lineRef.current !== null) {
                 const x = rect.width/2;
                 const y = rect.width/2;
                 drawText(contextRef, lineRef, x, y, offset);
             }
+            
             requestAnimationFrame(draw);
         }
         requestAnimationFrame(draw);
@@ -129,6 +138,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
                         visualiserSource={visualiserSource}
                         visualiserRef={visualiserRef}/>
             <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef}/>
+            <Logo logoSource="Logo.jpg" logoRef={logoRef}/>
             <canvas ref={canvasRef} className="canvas" onClick={onClick}></canvas>
         </>
     )
