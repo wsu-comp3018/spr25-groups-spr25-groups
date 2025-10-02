@@ -122,7 +122,7 @@
     </div>
 
     <!-- =================== Upload Section =================== -->
-    <div class="card">
+        <div class="card">
       <div class="ch"><b>Upload Media</b>
         <div class="hint">Add audio and mark lyrics with slider timestamps.</div>
       </div>
@@ -136,49 +136,9 @@
               <input type="file" id="audioInput" accept="audio/*" hidden>
               <label for="audioInput" class="btn bS">Upload audio</label>            
           </div>
-
-          <!-- the actual player -->
-          <audio id="player" class="audioPlayer" controls></audio>
-
-          <!-- the dual slider -->
-          <div class="slider-container">
-            <!-- these are overlayaed on top of each other-->
-            <div class="dual-slider">
-              <!-- one for start and one for end -->
-              <input type="range" id="startSlider" min="0" value="0" step="0.01">
-              <input type="range" id="endSlider" min="0" value="0" step="0.01">
-            </div>
-          </div>
-          
-          <!-- labels just to let the user know where their sliders are at, for lyric alignment -->
-          <div class="slider-labels">
-            <span>Start: <span id="startLabel">0:00</span></span>
-            <span>End: <span id="endLabel">0:00</span></span>
-            <!-- temp, not sure if user would need this? -->
-            <span>Current: <span id="currTimeLabel">0:00</span> / <span id="durLabel">0:00</span></span> 
-          </div>
-
-          <!-- changed to fit the whole width -->
-          <div class="row" style="margin:10px 0; gap:8px;">
-            <!-- buttons for adding lyrics -->
-            <input type="text" id="newLyric" placeholder="please type a lyric here!" />
-            <button class="btn bS" id="addLyric">Mark timestamp & add lyric</button>
-            <!-- not needed for now -->
-            <!-- <button class="btn bS" id="exportLRC">Export LRC</button> -->
-          </div>
-
-          <ul id="markedLyrics"></ul>
-
-          <!-- as per client request, removed user LRC input, because most people wouldnt know -->
-          <!-- what to do with that or what it is, and the new dual slider input allows for better functionality -->
-
-          <h3>Current Lyric</h3> <!-- temp, the actual lyric may not be shown in this section? maybe just in the video. -->
-          <!-- discuss with jesse cause maybe he would want the user to be able to see it while they are using it? idk -->
-          <div id="currLyric"></div>
         </div>
       </div>
     </div>
-
     <!-- =================== Visuals & Templates =================== -->
     <div class="card" style="margin-top:14px">
       <div class="ch"><b>Visuals & Templates</b><div class="hint">Three visualisers: Ring Fire • Waveform • Equalisers.</div></div>
