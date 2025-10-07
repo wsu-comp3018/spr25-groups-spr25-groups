@@ -1,0 +1,180 @@
+/* the styles specifically for the player and lyric section. DO NOT TOUCH!! - jarrod */
+
+/* 2 tab spaces cause i originally wrote it on the index file. will fix later */ 
+
+    hint {margin-bottom:4px;}
+    .audioPlayer {width:100%;margin:10px 0 16px 0;}
+    
+    /* input area for users lyric line */
+    input[type="text"], textarea {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    /* slider style */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 40px;
+      margin-bottom: 5px;
+    }
+
+    /* the dual slider is just 2 sliders put together to look like 1 slider, so people can have a start and end spot for their lyric 
+    ( in case the lyric doesnt end at the same point that the next lyric starts)*/
+    
+    .dual-slider {
+      position: absolute;
+      width: 100%;
+      pointer-events: none;
+      height: 40px;
+      top: 0;
+      left: 0;
+    }
+
+    .dual-slider input[type=range] {
+      pointer-events: all;
+      position: absolute;
+      width: 100%;
+      margin: 0;
+      top: 0;
+      height: 40px;
+      background: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .dual-slider input[type=range]#startSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #06b6d4;
+      border-radius: 50%;
+      border: 2px solid #222;
+      cursor: pointer;
+      z-index: 3;
+      position: relative;
+    }
+    
+    .dual-slider input[type=range]#startSlider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: #06b6d4;
+      border-radius: 50%;
+      border: 2px solid #222;
+      cursor: pointer;
+      z-index: 3;
+      position: relative;
+    }
+
+    .dual-slider input[type=range]#endSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #f59e0b;
+      border-radius: 50%;
+      border: 2px solid #222;
+      cursor: pointer;
+      z-index: 2;
+      position: relative;
+    }
+
+    .dual-slider input[type=range]#endSlider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: #f59e0b;
+      border-radius: 50%;
+      border: 2px solid #222;
+      cursor: pointer;
+      z-index: 2;
+      position: relative;
+    }
+
+    .dual-slider input[type=range]::-webkit-slider-runnable-track {
+      height: 8px;
+      background: #ccc;
+      border-radius: 4px;
+    }
+
+    .dual-slider input[type=range]::-moz-range-track {
+      height: 8px;
+      background: #ccc;
+      border-radius: 4px;
+    }
+
+    .dual-slider input[type=range]::-ms-fill-lower,
+    .dual-slider input[type=range]::-ms-fill-upper {
+      background: #ccc;
+      border-radius: 4px;
+    }
+
+    .dual-slider input[type=range]:focus {
+      outline: none;
+    }
+
+    .dual-slider input[type=range] {
+      background: none;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    /* for the marked lyrics*/
+    #markedLyrics {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* give each lyric its own spot*/
+    #markedLyrics li {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    /* appearance for the delete and edit button */
+    #markedLyrics button {
+      border: none;
+      background: none;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    #markedLyrics button:hover {
+      color: var(--p);
+    }
+
+    /* lyric on display, the black player */
+    #lyricDisplay {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    margin: 20px 0;
+    }
+    
+    /* the centered lyric mimicking the actual visualiser */
+    #currLyric {
+      font-size: 24px;
+      text-align: center;
+    }
