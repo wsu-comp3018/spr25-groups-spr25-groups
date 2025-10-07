@@ -57,6 +57,8 @@
     .bP{background:var(--p);color:#fff;border-color:var(--p)}
     .bS{background:#06b6d4;color:#052e2b;border-color:#06b6d4}
     .bA{background:#f59e0b;border-color:#f59e0b;color:#111}
+	.bD { background: var(--p); color: #fff; }
+
 
     /* Visual tiles */
     .tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -71,14 +73,20 @@
     /* Preview frame */
     .preview{aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;background:#111;overflow:hidden}
     .chip{display:inline-block;font-size:11px;padding:5px 8px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);margin:2px}
+
   </style>
+
 </head>
 <body>
   <div class="wrap">
     <!-- =================== Top Bar =================== -->
+    
     <div class="top">
       <div class="brand">
-        <img src="./Logo.jpg" alt="Gemtracks Logo" />
+        <!-- button to link to gemtracks website -->
+        <a href="https://www.gemtracks.com/">
+            <img src="./Logo.jpg" alt="Gemtracks Logo" />
+	    </a>
       </div>
       <!-- Right side menu (desktop only) -->
       <nav id="right-menu">
@@ -114,165 +122,23 @@
     </div>
 
     <!-- =================== Upload Section =================== -->
-    <div class="card">
+        <div class="card">
       <div class="ch"><b>Upload Media</b>
-        <div class="hint">Add your audio (MP3/WAV) and lyrics (TXT/LRC) to begin.</div>
+        <div class="hint">Add audio and mark lyrics with slider timestamps.</div>
       </div>
-<!-- this is a demo for the lyric sync, i'm currently trying to integrate it into the ui :) - jarrod   -->
 
-<!DOCTYPE html>
-<html>
-<head>
-  <title>lyrics player</title>
-  
-<!-- temp style stuff-->
-  <style>
-    ody { font-family: sans-serif; }
-    #lyrics {
-      max-height: 200px;
-      overflow-y: auto;
-      border: 1px solid #ccc;
-      padding: 10px;
-    }
-    .line { color: #555; }
-    .active { color: green; font-weight: bold; }
-  </style>
-
-</head>
-<body>
-  <h1>lyric demo</h1>
-  
-  <!-- file upload -->
-  <div class="audioElement">
-    <input type="file" id="audioInput" accept="audio/*">
-  </div>
-  
-  <br>
-  <!-- the actual player -->
-  <audio id="player" controls></audio>
-  <br>
-  <br>
-
-  <!-- spot for people to put their lyrics and timestamps-->
-  <textarea id="lrcInput" rows="10" cols="50" placeholder="put lyrics and timestamps here. format: [00:00.00]line 1 lyrics
-[00:01.59]line 2 lyrics 
-(minutes:seconds.hundredths)"></textarea>
-
-  <br>
-  <br>
-  <button id="loadLyrics">load lyrics</button>
-
-  <h2>output</h2>
-  <div id="currentLyric"></div>
-  
-  <script>
-    const player = document.getElementById("player");
-    const lyricsDiv = document.getElementById("lyrics");
-    const currentLyricDiv = document.getElementById("currentLyric");
-    let lyricButton = document.getElementById("loadLyrics")
-    let songInput = document.getElementById('audioInput');
-    let lyricData = [];
-    
-    // as time passes, check time
-    player.addEventListener("timeupdate", () => {
-      // if no lyrics, skip
-      if (!lyricData.length) return;
-      // get time of audio in seconds 
-      const current = player.currentTime;
-
-      // loop through lines and timestamps
-      for (let i = 0; i < lyricData.length; i++) {
-        // if time is greater than or equal to timestamp AND before the next timestamp (basically in between timestamps)
-        if (current >= lyricData[i].timeStamp && (i === lyricData.length - 1 || current < lyricData[i + 1].timeStamp)) {
-          // display the lyric
-          currentLyricDiv.textContent = lyricData[i].lyric;
-          break;
-        }
-      }
-  });
-
-    // get audio fromuser input
-    songInput.addEventListener("change", e => {
-      let file = e.target.files[0];
-      
-      // check if file exists, if so set player src to temp url of file
-      if (file) {
-        player.src = URL.createObjectURL(file);
-      }
-    });
-
-    // parsing lyric input
-    function parseLRC(text) {
-      // each line is timestamped lyric
-      const lines = text.split("\n");
-      const output = [];
-
-      // for each line,
-      for (let i = 0; i < lines.length; i++) {
-        // look for format [00:00.00]text
-        const match = lines[i].match(/\[(\d+):(\d+\.\d+)\](.*)/);
-        
-        if (match) {
-          // convert to a time
-          const minutes = parseInt(match[1], 10);
-          // float to capture miliseconds as well
-          const seconds = parseFloat(match[2]);
-          const timeStamp = (minutes * 60) + seconds;
-          const lyric = match[3].trim();
-          // output the time and lyric
-          output.push({ timeStamp, lyric });
-        }
-      }
-      return output;
-    }
-
-    // load lyrics 
-    // button to load the lyrics
-    lyricButton.addEventListener("click", () => {
-      // read the lyric input section
-      const text = document.getElementById("lrcInput").value;
-      lyricData = parseLRC(text);
-      lyricsDiv.innerHTML = "";
-
-      // for each line,
-      for (let i=0; i < lyricData.length; i++) {
-        const line = lyricData[i];
-
-        // create new element for the line
-        const div = document.createElement("div");
-        // id each line as line-0, line-1 to highlight later
-        div.textContent = line.lyric;
-        div.className = "line";
-        div.id = "line-" + i;
-        lyricsDiv.appendChild(div);
-      }
-    });
-  </script>
-</body>
-</html>
-
-      <!--commented out temporarily
-
-      <div class="ct">
-        <div class="grid2">
-          <div>
-            <div>Audio file</div>
-            <div class="upload" role="button" tabindex="0"><span class="tag">Choose file</span> <span class="hint">Drag & drop supported</span></div>
+        <!-- file upload -->
+        <div class="ct" style="margin-top:16px">
+          <div style="margin-bottom:10px">
+              <!-- audio file upload -->
+              <div class="upload">
+              <!-- stuff so that the default button is hidden and it shows a button that looks like style -->
+              <input type="file" id="audioInput" accept="audio/*" hidden>
+              <label for="audioInput" class="btn bS">Upload audio</label>            
           </div>
-          <div>
-            <div>Lyric file</div>
-            <div class="upload" role="button" tabindex="0"><span class="tag">Choose file</span> <span class="hint">TXT or LRC</span></div>
-          </div>
-        </div>
-        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px">
-          <button class="btn bA">Previous</button>
-          <button class="btn bP">Next</button>
         </div>
       </div>
     </div>
-
-  -->
-
     <!-- =================== Visuals & Templates =================== -->
     <div class="card" style="margin-top:14px">
       <div class="ch"><b>Visuals & Templates</b><div class="hint">Three visualisers: Ring Fire • Waveform • Equalisers.</div></div>

@@ -3,9 +3,14 @@ import AudioEngine from "./components/AudioEngine";
 import Liricle from "liricle";
 import {lyricParser} from "./components/lyricParser";
 import Visualiser from "./components/Visualiser";
+import Background from "./components/Background";
+import Logo from "./components/Logo";
+import drawBackground from "./components/helper/drawBackground";
+import drawText from "./components/helper/drawText";
+import drawLogo from "./components/helper/drawLogo";
 
 // Render Engine function
-// This function combines the audio, background, visualiser and lyrics all into
+// This function combines the audio, background, visualiser, logo and lyrics all into
 // one video
 export default function RenderEngine({audioSource, backgroundSource, lyricsSource, visualiserSource}) {
 
@@ -14,9 +19,12 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
     const mediaStreamRef = useRef(null);
     const lyricParserRef = useRef(null);
     const audioContextRef = useRef(null);
+    const backgroundRef = useRef(null);
+    const logoRef = useRef(null);
 
     // reference to a particular lyric line
     const lineRef = useRef(null);
+
     const visualiserRef = useRef(null);
 
     // state for bpm detector node
@@ -24,6 +32,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
     const [realtimeAnalyserNode, setRealtimeAnalyserNode] = useState(null);
 
     const canvasRef = useRef(null);
+    const contextRef = useRef(null);
 
     // play and pause video by clicking
     const onClick = () => {
@@ -47,14 +56,10 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
 
         const canvas = canvasRef.current;
         const canvasContext = canvas.getContext("2d");
+        contextRef.current = canvasContext;
 
         // playback time in seconds
         let offset = 0;
-
-        /*
-        * used to determine how long the lyrics has been on the screen for
-        * */
-        let inactivity = 0;
 
         // device pixel ratio, used to scale up resolution for higher quality monitors
         const dpr = window.devicePixelRatio;
@@ -71,6 +76,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
         canvas.style.height = `${rect.height}px`;
 
         const draw = () => {
+
             // checks if audioRef exists, if not keep calling function until it does
             if (!audioRef.current) {
                 requestAnimationFrame(draw);
@@ -81,27 +87,39 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             if (offset === audioRef.current.duration) {
                 return;
             }
+            canvasContext.globalCompositeOperation = "copy";
+            canvasContext.fillStyle = "rgba(0,0,0,0)";
+            canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+            canvasContext.globalCompositeOperation = "source-over";
+
+            canvasContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+            canvasContext.clearRect(0, 0, canvas.width, canvas.height);
 
             // set offset based on audio's time, then sync it with lyricParser
             offset = audioRef.current.currentTime;
             lyricInstance.sync(offset);
 
-            // set inactivity to how long the lyrics have been on the screen
+            if (backgroundRef.current) {
+                drawBackground(contextRef, canvasRef, backgroundRef, offset);
+            }
+
+            if (visualiserRef.current) {
+                const offsetX = (rect.width - rect.width / 1.4)/2;
+
+                canvasContext.drawImage(visualiserRef.current, offsetX, 0, rect.width / 1.4, rect.height);
+            }
+
+            // Draw the GEMTRACKS logo as a watermark (behind text)
+            if (logoRef.current) {
+                drawLogo(contextRef, canvasRef, logoRef, offset);
+            }
+
             if (lineRef.current !== null) {
-                inactivity = offset - lineRef.current.time;
+                const x = rect.width/2;
+                const y = rect.width/2;
+                drawText(contextRef, lineRef, x, y, offset);
             }
-
-            canvasContext.drawImage(visualiserRef.current, 0, 0, rect.width, rect.height);
-
-            if (lineRef.current !== null && inactivity < 4) {
-                inactivity = 0;
-                canvasContext.textAlign = "center";
-                canvasContext.fillStyle = "white";
-                canvasContext.strokeStyle= "black";
-                canvasContext.font = "80px 'Fuzzy Bubbles'";
-                canvasContext.fillText(lineRef.current.text, rect.width / 2, rect.height - 40 );
-                canvasContext.strokeText(lineRef.current.text, rect.width / 2, rect.height - 40);
-            }
+            
             requestAnimationFrame(draw);
         }
         requestAnimationFrame(draw);
@@ -119,6 +137,8 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             <Visualiser realtimeAnalyserNode={realtimeAnalyserNode}
                         visualiserSource={visualiserSource}
                         visualiserRef={visualiserRef}/>
+            <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef}/>
+            <Logo logoSource="Logo.jpg" logoRef={logoRef}/>
             <canvas ref={canvasRef} className="canvas" onClick={onClick}></canvas>
         </>
     )
