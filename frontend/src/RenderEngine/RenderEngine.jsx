@@ -8,6 +8,7 @@ import Logo from "./components/Logo";
 import drawBackground from "./components/helper/drawBackground";
 import drawText from "./components/helper/drawText";
 import drawLogo from "./components/helper/drawLogo";
+import "../styles/App.css"
 
 // Render Engine function
 // This function combines the audio, background, visualiser, logo and lyrics all into
@@ -64,18 +65,19 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
         // device pixel ratio, used to scale up resolution for higher quality monitors
         const dpr = window.devicePixelRatio;
 
-        // get size of actual canvas
-        const rect = canvas.getBoundingClientRect();
+        const resizeCanvas = () => {
+            const rect = canvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            canvasContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
 
-        // scale pixels based on dpr
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        canvasContext.scale(dpr, dpr);
-
-        canvas.style.width = `${rect.width}px`;
-        canvas.style.height = `${rect.height}px`;
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
 
         const draw = () => {
+            const rect = canvas.getBoundingClientRect();
 
             // checks if audioRef exists, if not keep calling function until it does
             if (!audioRef.current) {
@@ -88,12 +90,11 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
                 return;
             }
             canvasContext.globalCompositeOperation = "copy";
+            canvasContext.clearRect(0, 0, rect.width, rect.height);
+
             canvasContext.fillStyle = "rgba(0,0,0,0)";
             canvasContext.fillRect(0, 0, canvas.width, canvas.height);
             canvasContext.globalCompositeOperation = "source-over";
-
-            canvasContext.setTransform(dpr, 0, 0, dpr, 0, 0);
-            canvasContext.clearRect(0, 0, canvas.width, canvas.height);
 
             // set offset based on audio's time, then sync it with lyricParser
             offset = audioRef.current.currentTime;
@@ -116,7 +117,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
 
             if (lineRef.current !== null) {
                 const x = rect.width/2;
-                const y = rect.width/2;
+                const y = rect.height/2;
                 drawText(contextRef, lineRef, x, y, offset);
             }
             
@@ -138,7 +139,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
                         visualiserSource={visualiserSource}
                         visualiserRef={visualiserRef}/>
             <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef}/>
-            <Logo logoSource="Logo.jpg" logoRef={logoRef}/>
+            <Logo logoSource="/images/Logo.jpg" logoRef={logoRef}/>
             <canvas ref={canvasRef} className="canvas" onClick={onClick}></canvas>
         </>
     )
