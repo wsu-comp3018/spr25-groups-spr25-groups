@@ -6,7 +6,10 @@ export default function drawText(canvasContextRef, lineRef, x, y, offset) {
     canvasContext.textAlign = "center";
     canvasContext.fillStyle = "white";
     canvasContext.strokeStyle = "black";
-    canvasContext.font = "60px 'Fuzzy Bubbles'";
+
+    const fontSize = Math.max(24, canvasContext.canvas.height * 0.05);
+
+    canvasContext.font = `${fontSize}px 'Fuzzy Bubbles'`;
 
     // add shadow to text
     canvasContext.shadowColor = "purple";
