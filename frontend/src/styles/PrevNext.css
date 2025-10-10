@@ -1,0 +1,19 @@
+.b2 {
+    background: #f8fafc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.bP {
+    background: var(--p);
+    color: #fff;
+    border-color: var(--p);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.prevnext-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-right: 16px;
+}
