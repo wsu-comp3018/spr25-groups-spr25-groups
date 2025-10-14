@@ -32,6 +32,11 @@ export default function Visualiser({realtimeAnalyserNode, visualiserSource, visu
     }, [realtimeAnalyserNode]);
 
     return (
-        <video loop muted src={visualiserSource} ref={visualiserRef} className="visualiser"></video>
+        <video
+            loop
+            muted
+            src={visualiserSource}
+            ref={visualiserRef}
+            className="visualiser"></video>
     )
 }
