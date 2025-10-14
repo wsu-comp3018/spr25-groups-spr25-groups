@@ -164,7 +164,6 @@ input[type="text"], textarea {
 #lyricDisplay {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background-color: #000;
     color: #fff;
     display: flex;
     justify-content: center;
@@ -177,4 +176,43 @@ input[type="text"], textarea {
 #currLyric {
     font-size: 24px;
     text-align: center;
+}
+
+.lyric-display {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+}
+
+.lyric-display .lyric-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.lyric-display::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 1;
+}
+
+.lyric-display .lyric-text {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    font-size: 24px;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    padding: 1rem;
 }

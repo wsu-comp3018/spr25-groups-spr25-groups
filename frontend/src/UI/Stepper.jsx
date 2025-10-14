@@ -8,8 +8,8 @@ export default function Stepper( { current = 1 } ){
 
     const steps = [
         {text: "Visuals", url: "/visuals"}, {text: "Audio", url: "/audio"},
-        {text: "Lyrics", url: "/lyrics"}, {text: "Preview", url: "/preview"},
-        {text: "Export", url: "/export"}
+        {text: "Lyrics", url: "/lyrics"},
+        {text: "Preview", url: "/preview"}
     ];
     return (
         <div className="steps" aria-label="progress">

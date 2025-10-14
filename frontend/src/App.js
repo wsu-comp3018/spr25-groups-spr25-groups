@@ -6,7 +6,7 @@ import UIController from "./UI/UIController";
 function App() {
     return (
         <div className="App">
-            <UIController/>
+            <UIController />
         </div>
     );
 }

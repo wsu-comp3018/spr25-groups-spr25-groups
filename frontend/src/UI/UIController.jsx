@@ -8,6 +8,7 @@ import Preview from "./Preview";
 import Audio from "./Audio";
 import PrevNext from "./PrevNext";
 import {useState} from "react";
+import Export from "../RenderEngine/components/Export"
 
 export default function UIController() {
     const [selectedBackground, setSelectedBackground] = useState(null);
@@ -32,12 +33,16 @@ export default function UIController() {
                             setSelectedBackground={setSelectedBackground}
                             visualiserChoice={visualiserChoice}/>}/>
                         <Route path="/audio" element={<Audio setSelectedAudio={setSelectedAudio}
-                        setBPM={setBPM}/>}/>
+                                                             setBPM={setBPM}/>}/>
                         <Route path="/lyrics" element={<Lyrics audioUrl={selectedAudio}
-                                                               setSelectedLyric={setSelectedLyric}/>}/>
-                        <Route path="/preview" element={<Preview audioUrl={selectedAudio}
-                        lyricUrl={selectedLyric} backgroundUrl={selectedBackground}
-                                                                 visualiserUrl={selectedVisualiser}/>}/>
+                                                               setSelectedLyric={setSelectedLyric}
+                                                               backgroundUrl={selectedBackground}/>}/>
+                        <Route path="/preview" element={<Export
+                            audioSource={selectedAudio}
+                            lyricSource={selectedLyric}
+                            backgroundSource={selectedBackground}
+                            visualiserSource={selectedVisualiser}
+                        />}/>
                     </Routes>
                     <PrevNext/>
                 </div>
