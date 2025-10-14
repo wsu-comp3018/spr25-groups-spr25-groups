@@ -5,7 +5,7 @@
 import {useEffect, useMemo, useRef, useState} from "react";
 import "../styles/Lyric.css";
 
-export default function Lyrics({ audioUrl, setSelectedLyric }) {
+export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl}) {
     const fileClickRef = useRef(null);
     const [error, setError] = useState(null);
 
@@ -61,7 +61,7 @@ export default function Lyrics({ audioUrl, setSelectedLyric }) {
         if (!lyric) return alert("please enter a lyric");
         if (end <= start) return alert("end must be after start");
 
-        const next = [...markedLyrics, { start, end, lyric }]
+        const next = [...markedLyrics, {start, end, lyric}]
             .sort((a, b) => a.start - b.start);
         setMarkedLyrics(next);
         setNewLyric("");
@@ -133,6 +133,7 @@ export default function Lyrics({ audioUrl, setSelectedLyric }) {
         const s = Math.floor(sec % 60);
         return `${m}:${s.toString().padStart(2, "0")}`;
     }
+
     function formatLrcTime(time) {
         const m = String(Math.floor(time / 60)).padStart(2, "0");
         const s = (time % 60).toFixed(2).padStart(5, "0");
@@ -156,8 +157,8 @@ export default function Lyrics({ audioUrl, setSelectedLyric }) {
                         <div className="hint">Add audio and mark lyrics with slider timestamps.</div>
                     </div>
 
-                    <div className="ct" style={{ marginTop: 16 }}>
-                        <div style={{ marginBottom: 10 }}>
+                    <div className="ct" style={{marginTop: 16}}>
+                        <div style={{marginBottom: 10}}>
                             {/* the actual player */}
                             <audio
                                 id="player"
@@ -214,7 +215,7 @@ export default function Lyrics({ audioUrl, setSelectedLyric }) {
                             </div>
 
                             {/* input + add button */}
-                            <div className="row" style={{ margin: "10px 0", gap: 8 }}>
+                            <div className="row" style={{margin: "10px 0", gap: 8}}>
                                 <input
                                     type="text"
                                     id="newLyric"
@@ -229,7 +230,7 @@ export default function Lyrics({ audioUrl, setSelectedLyric }) {
                             <div className="row">
                                 <label className="btn b5" onClick={handleUploadClick}> Upload a file</label>
                                 <input id="lyricsUpload" type="file" style={{display: 'none'}}
-                                onChange={handleFile} ref={fileClickRef}/>
+                                       onChange={handleFile} ref={fileClickRef}/>
                             </div>
 
                             {/* marked lyrics list */}
@@ -237,15 +238,17 @@ export default function Lyrics({ audioUrl, setSelectedLyric }) {
                                 {markedLyrics.map((item, idx) => (
                                     <li key={`${item.start}-${item.end}-${idx}`}>
                                         {`${formatLrcTime(item.start)} - ${formatLrcTime(item.end)} ${item.lyric}`}{" "}
-                                        <button onClick={() => handleEdit(idx)}>Edit</button>{" "}
+                                        <button onClick={() => handleEdit(idx)}>Edit</button>
+                                        {" "}
                                         <button onClick={() => handleDelete(idx)}>Delete</button>
                                     </li>
                                 ))}
                             </ul>
 
                             {/* current lyric display */}
-                            <div id="lyricDisplay">
-                                <div id="currLyric">{currentLyric}</div>
+                            <div id="lyricDisplay" className="lyric-display">
+                                {backgroundUrl && <img src={backgroundUrl} alt="" className="lyric-bg" />}
+                                <div id="currLyric" className="lyric-text">{currentLyric}</div>
                             </div>
                         </div>
                     </div>

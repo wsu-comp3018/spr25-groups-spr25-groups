@@ -6,8 +6,7 @@ export default function PrevNext() {
 
     const steps = [
         {text: "Visuals", url: "/visuals"}, {text: "Audio", url: "/audio"},
-        {text: "Lyrics", url: "/lyrics"}, {text: "Preview", url: "/preview"},
-        {text: "Export", url: "/export"}
+        {text: "Lyrics", url: "/lyrics"}, {text: "Preview", url: "/preview"}
     ];
 
     const index = steps.findIndex(step => step.url === location.pathname);

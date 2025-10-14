@@ -50,7 +50,7 @@ export default function AudioEngine(
 
     return (
         <>
-            <audio controls src={audioSource} ref={audioRef}></audio>
+            <audio controls src={audioSource} ref={audioRef} style={{width: '100%'}}></audio>
         </>
     )
 }
