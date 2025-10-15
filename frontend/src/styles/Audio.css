@@ -96,6 +96,15 @@ textarea { width: 100%; min-height: 160px; resize: vertical; }
 
 .field.invalid .upload { border-color: var(--danger); background: #fff5f5; }
 
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field input {
+    height: 100%;
+}
+
 .visually-hidden {
     position: absolute !important;
     height: 1px;
@@ -103,4 +112,19 @@ textarea { width: 100%; min-height: 160px; resize: vertical; }
     overflow: hidden;
     clip: rect(1px, 1px, 1px, 1px);
     white-space: nowrap;
+}
+
+.upload-red {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px dashed black;
+    background: #f86464;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.upload-red .small {
+    color: black;
 }

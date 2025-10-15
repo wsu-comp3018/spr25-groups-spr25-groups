@@ -5,7 +5,7 @@ import AIImageGenerator from "../RenderEngine/components/AIImageGenerator";
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY ADITI
 // THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM
 
-export default function Visuals({visualiserChoice, visualiserTemplate, setSelectedBackground}) {
+export default function Visuals({visualiserChoice, visualiserTemplate, setSelectedBackground, isError, removeError}) {
     const [selectedVisualiser, setSelectedVisualiser] = useState(null);
     const [libraryOpen, setLibraryOpen] = useState(false);
     const [libraryTab, setLibraryTab] = useState("upload");
@@ -58,6 +58,7 @@ export default function Visuals({visualiserChoice, visualiserTemplate, setSelect
             setSelectedImage(chosen);
             setSelectedBackground(chosen);
             setLibraryOpen(false); // close modal after applying
+            removeError('visuals');
         } else {
             alert("Please generate or upload an image first");
         }
@@ -112,7 +113,7 @@ export default function Visuals({visualiserChoice, visualiserTemplate, setSelect
                 <div className="card-background" style={{marginBottom: 16}}>
                     <div className="ch"><b>Background Theme</b></div>
                     {selectedImage && <img className="chosen-image" src={selectedImage}/>}
-                    <button className="btn-blue" id="openBg" onClick={onLibraryPanelClick}>Select an image</button>
+                    <button className={isError ? "btn-red" : "btn-blue"} id="openBg" onClick={onLibraryPanelClick}>Select an image</button>
                 </div>
 
                 {/* BACKGROUND MODAL (hidden until opened) */}

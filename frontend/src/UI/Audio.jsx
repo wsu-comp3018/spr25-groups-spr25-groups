@@ -4,7 +4,7 @@
 import "../styles/Audio.css"
 import {useRef, useState} from "react";
 
-export default function Upload({setSelectedAudio, setBPM}) {
+export default function Upload({setSelectedAudio, setBPM, isError, removeError}) {
     const fileClickRef = useRef(null);
     const [error, setError] = useState(null);
     const [fileName, setFileName] = useState("Choose file (MP3/WAV)");
@@ -19,6 +19,7 @@ export default function Upload({setSelectedAudio, setBPM}) {
             const url = URL.createObjectURL(file);
             setFileName(file.name);
             setSelectedAudio(url);
+            removeError('audio');
         }
     }
 
@@ -52,7 +53,7 @@ export default function Upload({setSelectedAudio, setBPM}) {
                                 <label htmlFor="audio-input">Audio file</label>
 
                                 {/* Clickable drop area */}
-                                <div className="upload" id="audio-drop" role="button" tabIndex={0} aria-describedby="audio-help">
+                                <div className={isError ? "upload-red" : "upload"} id="audio-drop" role="button" tabIndex={0} aria-describedby="audio-help">
                                     <span className="small" id="audio-help" onClick={handleUploadClick}>{fileName}</span>
                                 </div>
 
@@ -81,7 +82,6 @@ export default function Upload({setSelectedAudio, setBPM}) {
                                     aria-label="Beats per minute"
                                     onChange={handleBPM}
                                 />
-                                <span className="small">Used for future auto-sync features.</span>
                             </div>
                         </div>
                     </div>
