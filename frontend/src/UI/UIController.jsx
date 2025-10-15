@@ -33,7 +33,7 @@ export default function UIController() {
                     <Stepper errorArr={errorArr}/>
 
                     <Routes>
-                        <Route path="/visuals" element={<Visuals
+                        <Route path="/" element={<Visuals
                             setSelectedBackground={setSelectedBackground}
                             visualiserChoice={visualiserChoice} isError={errorArr.includes('visuals')}
                             removeError={removeError}/>}/>
