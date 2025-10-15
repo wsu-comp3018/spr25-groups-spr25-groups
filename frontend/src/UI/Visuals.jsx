@@ -93,22 +93,6 @@ export default function Visuals({visualiserChoice, visualiserTemplate, setSelect
                     </div>
                 </div>
 
-                {/* Template choices */}
-                <div className="card" style={{marginBottom: 16}}>
-                    <div className="ch"><b>Template</b><span className="small">Pick a design style.</span></div>
-                    <div className="ct">
-                        <div className="thumb-grid" id="tplGrid">
-                            <div className="thumb" data-id="neon"><img src="./TemplateNeon.jpg" alt="Neon Pulse"/><span
-                                className="label">Neon Pulse</span></div>
-                            <div className="thumb" data-id="retro"><img src="./TemplateRetro.jpg" alt="Retro VHS"/><span
-                                className="label">Retro VHS</span></div>
-                            <div className="thumb" data-id="glass"><img src="./TemplateGlass.jpg"
-                                                                        alt="Minimal Glass"/><span className="label">Minimal Glass</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 {/* Background launcher + nav */}
                 <div className="card-background" style={{marginBottom: 16}}>
                     <div className="ch"><b>Background Theme</b></div>
