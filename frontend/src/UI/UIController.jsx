@@ -11,13 +11,11 @@ import Export from "../RenderEngine/components/Export"
 
 export default function UIController() {
     const [selectedBackground, setSelectedBackground] = useState(null);
-    const [visualiserChoice, setVisualiserChoice] = useState(null);
     const [selectedAudio, setSelectedAudio] = useState(null);
     const [bpm, setBPM] = useState(null);
     const [selectedLyric, setSelectedLyric] = useState(null);
     const [errorArr, setErrorArr] = useState([]);
 
-    // hardcoded for now
     const [selectedVisualiser, setSelectedVisualiser] = useState("/visualisers/circleoutput.webm");
 
     const removeError = (error) => {
@@ -35,7 +33,7 @@ export default function UIController() {
                     <Routes>
                         <Route path="/" element={<Visuals
                             setSelectedBackground={setSelectedBackground}
-                            visualiserChoice={visualiserChoice} isError={errorArr.includes('visuals')}
+                            setVisualiserChoice={setSelectedVisualiser} isError={errorArr.includes('background')}
                             removeError={removeError}/>}/>
                         <Route path="/audio" element={<Audio setSelectedAudio={setSelectedAudio}
                                                              setBPM={setBPM} isError={errorArr.includes('audio')}

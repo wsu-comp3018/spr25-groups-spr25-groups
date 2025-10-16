@@ -5,23 +5,32 @@ import AIImageGenerator from "../RenderEngine/components/AIImageGenerator";
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY ADITI
 // THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM
 
-export default function Visuals({visualiserChoice, visualiserTemplate, setSelectedBackground, isError, removeError}) {
-    const [selectedVisualiser, setSelectedVisualiser] = useState(null);
+export default function Visuals({setVisualiserChoice, setSelectedBackground, isError, removeError}) {
+    const [selectedVisualiser, setSelectedVisualiser] = useState("ringfire");
     const [libraryOpen, setLibraryOpen] = useState(false);
     const [libraryTab, setLibraryTab] = useState("upload");
     const fileClickRef = useRef(null);
     const [preview, setPreview] = useState(null);
     const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedTemplate, setSelectedTemplate] = useState(null);
 
     const [aiPrompt, setAiPrompt] = useState("");
     const [aiImage, setAiImage] = useState(null);
     const [submit, setSubmit] = useState(0);
 
     const onVisualiserClick = (id) => {
-        setSelectedVisualiser(id);
+        const visualiserPaths = {
+            ringfire: "/visualisers/circleoutput.webm",
+            waveform: "/visualisers/waveformoutput.webm",
+            equalisers: "/visualisers/equaliseroutput.webm"
+        };
 
-        if (visualiserChoice) {
-            visualiserChoice = selectedVisualiser;
+        setSelectedVisualiser(id);
+        const path = visualiserPaths[id];
+
+        if (path) {
+            setVisualiserChoice(path);
+            removeError("visuals")
         }
     }
 
@@ -45,7 +54,7 @@ export default function Visuals({visualiserChoice, visualiserTemplate, setSelect
         setSubmit((prev) => prev + 1);
     }
 
-    const onApply = (src) => {
+    const onApply = () => {
         let chosen = null;
 
         if (libraryTab === "upload") {
@@ -55,14 +64,31 @@ export default function Visuals({visualiserChoice, visualiserTemplate, setSelect
         }
 
         if (chosen) {
+            setSelectedTemplate(null);
             setSelectedImage(chosen);
             setSelectedBackground(chosen);
-            setLibraryOpen(false); // close modal after applying
+            setLibraryOpen(false);
             removeError('visuals');
         } else {
             alert("Please generate or upload an image first");
         }
     }
+
+    const onTemplateClick = (id) => {
+        const templatePaths = {
+            neon: "/templates/neon.jpg",
+            retro: "/templates/vhs.jpg",
+            glass: "/templates/glass.jpg"
+        };
+
+        const selectedPath = templatePaths[id];
+        if (selectedPath) {
+            setSelectedImage(null);
+            setSelectedTemplate(id);
+            setSelectedBackground(selectedPath);
+            removeError('background');
+        }
+    };
 
     return (
         <>
@@ -94,17 +120,27 @@ export default function Visuals({visualiserChoice, visualiserTemplate, setSelect
                 </div>
 
                 {/* Template choices */}
-                <div className="card" style={{marginBottom: 16}}>
-                    <div className="ch"><b>Template</b><span className="small">Pick a design style.</span></div>
+                <div className="card" style={{ marginBottom: 16 }}>
+                    <div className="ch">
+                        <b>Background Templates</b>
+                        <span className={isError ? "small-red" : "small"}>Pick a design style or upload your own background (click to select).</span>
+                    </div>
                     <div className="ct">
-                        <div className="thumb-grid" id="tplGrid">
-                            <div className="thumb" data-id="neon"><img src="./TemplateNeon.jpg" alt="Neon Pulse"/><span
-                                className="label">Neon Pulse</span></div>
-                            <div className="thumb" data-id="retro"><img src="./TemplateRetro.jpg" alt="Retro VHS"/><span
-                                className="label">Retro VHS</span></div>
-                            <div className="thumb" data-id="glass"><img src="./TemplateGlass.jpg"
-                                                                        alt="Minimal Glass"/><span className="label">Minimal Glass</span>
-                            </div>
+                        <div className="thumb-grid">
+                            {[
+                                { id: "neon", img: "/templates/neon.jpg", label: "Neon Pulse" },
+                                { id: "retro", img: "/templates/vhs.jpg", label: "Retro VHS" },
+                                { id: "glass", img: "/templates/glass.jpg", label: "Minimal Glass" },
+                            ].map((template) => (
+                                <div
+                                    key={template.id}
+                                    className={`thumb ${selectedTemplate === template.id ? "selected" : ""}`}
+                                    onClick={() => onTemplateClick(template.id)}
+                                >
+                                    <img src={template.img} alt={template.label} />
+                                    <span className="label">{template.label}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>

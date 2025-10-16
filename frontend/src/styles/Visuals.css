@@ -340,12 +340,17 @@ textarea {
 }
 
 .btn-red {
-        cursor: pointer;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 10px 14px;
-        color: white;
-        font-weight: 600;
-        background: #ff4545;
-        margin-top: 5px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    border: 1px dashed red;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: black;
+    background: #ffb1b1;
+    margin-top: 5px;
+}
+
+.small-red {
+    font-size: 12px;
+    color: red;
 }

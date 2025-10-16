@@ -7,7 +7,7 @@ export default function Stepper( { current = 1, errorArr } ){
     const location = useLocation();
 
     const steps = [
-        {text: "Visuals", url: "/", field: "visuals"},
+        {text: "Visuals", url: "/", field: "background"},
         {text: "Audio", url: "/audio", field: "audio"},
         {text: "Lyrics", url: "/lyrics", field: "lyrics"},
         {text: "Preview", url: "/preview", field: null}

@@ -140,7 +140,8 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
         const missing = [];
 
         if (!audioSource) missing.push("audio");
-        if (!backgroundSource) missing.push("visuals");
+        if (!backgroundSource) missing.push("background");
+        if (!visualiserSource) missing.push("visualiser")
 
         if (missing.length > 0) {
             setErrorArr(missing);
