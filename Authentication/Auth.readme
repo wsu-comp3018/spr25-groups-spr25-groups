@@ -1,0 +1,119 @@
+Authentication — Logic & Deployment
+
+1. What this does ?
+
+Users register and login against an Express API.
+Passwords are hashed with bcrypt (cost 12) — no plaintext ever stored.
+On success, the server sets an httpOnly cookie (JWT).
+Frontend HTML pages (login.html, register.html) call the API and then redirect to visuals.html (your first page).
+Premium logic: /auth/me returns { id, email, plan }; the renderer decides whether the watermark may be disabled.
+
+2. Endpoints & Flow (request → response)
+
+/auth/register (POST)
+Input: { email, password }
+
+Logic:
+Reject if email exists or fields are missing.
+Hash password with bcrypt.hash(password, 12) → store as password_hash.
+Create user with default plan: 'free'.
+Sign a JWT and set it as an httpOnly cookie.
+
+Output: { id, email, plan }
+/auth/login (POST)
+
+Input: { email, password }
+
+Logic:
+Lookup user by email.
+bcrypt.compare(password, user.password_hash)
+If OK, sign a JWT and set httpOnly cookie.
+(Security) Route is rate-limited (5 attempts / 10 min per IP).
+
+Output: { id, email, plan }
+/auth/me (GET)
+
+Logic:
+Verify cookie → get current user.
+Return { id, email, plan } (e.g., premium or free).
+Use: Frontend checks if already logged in and to know plan.
+/auth/logout (POST)
+
+Logic: Clear the cookie.
+/export (POST) — watermark enforcement on server
+
+Input: { watermarkDisabled: boolean }
+
+Logic: applyWatermark = !isPremium || !watermarkDisabled
+
+Output: { jobId, applyWatermark }
+
+
+3. Frontend pages (how they plug in)
+
+login.html: 
+
+Submits to /auth/login with credentials: 'include' to receive the cookie.
+On success → redirects to /visuals.html/visuals.jsx 
+
+Team note: When the React app is integrated, swap the redirect to the React route (e.g., /visuals) and/or replace this page with Login.jsx.
+register.html
+
+Submits to /auth/register with credentials: 'include' (auto login).
+
+On success → redirects to /visuals.html or visuals.jsx
+
+LogoToggle.jsx + renderAuth.jsx
+
+LogoToggle.jsx fetches /auth/me to read plan. If plan is premium, the checkbox can disable the watermark; it writes the preference to localStorage and emits app:wm-change.
+renderAuth.jsx listens for that event and also confirms plan via /auth/me before applying the preference. Final rule:
+applyWatermark = !(premium && user_wants_disabled)
+
+Team note: If you add global auth context, replace the fetch('/auth/me') with your context.
+
+4. Security:  (meets “passwords must be hashed” requirement)
+
+Hashing: bcrypt.hash(password, 12) on registration (12 rounds is considered strong today).
+Verification: bcrypt.compare(plaintext, hash) on login.
+Cookies: httpOnly, sameSite: 'lax', secure: true in production — helps against XSS/CSRF.
+Bruteforce resistance: express-rate-limit on /auth/login (5 attempts/10 min).
+No tokens in JS: The JWT stays in a cookie; you never store auth tokens in localStorage or JS variables.
+
+Note: In production, serve over HTTPS. secure: true cookies won’t set over plain HTTP.
+
+HOW TO RUN AUTHENTICATION LOCALLY? 
+
+# Step 1 — Go to the Authentication folder
+cd Authentication
+
+# Step 2 — Install dependencies
+npm install
+
+# Step 3 — Start the server
+npm start
+# Expected output:
+# API on :3000
+
+# Step 4 — Open in browser
+# Visit this URL in your web browser:
+http://localhost:3000/login.html
+
+# Step 5 — Test demo login credentials
+# Email: demo@example.com
+# Password: demo123
+
+# Note:
+# To land on the visuals page after login, connect login.html & register.html to visuals.jsx.
+# To enable watermark toggle functionality, import logoToggle.jsx and renderAuth.jsx into export.jsx.
+
+# File Paths:   
+#   Authentication/Auth.readme
+#	Authentication/package.json
+#	Authentication/public/js/state.js
+#	Authentication/public/login.html
+#	Authentication/public/register.html
+#	Authentication/server.js
+#   Authentication/src/components/LogoToggle.jsx
+#   Authentication/src/components/renderAuth.jsx
+
+
