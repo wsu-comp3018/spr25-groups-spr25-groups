@@ -17,6 +17,9 @@ export default function UIController() {
     const [bpm, setBPM] = useState(null);
     const [selectedLyric, setSelectedLyric] = useState(null);
 
+    const [transcription, setTranscription] = useState(""); 
+
+
     // hardcoded for now
     const [selectedVisualiser, setSelectedVisualiser] = useState("/visualisers/circleoutput.webm");
 
@@ -33,10 +36,12 @@ export default function UIController() {
                             setSelectedBackground={setSelectedBackground}
                             visualiserChoice={visualiserChoice}/>}/>
                         <Route path="/audio" element={<Audio setSelectedAudio={setSelectedAudio}
-                                                             setBPM={setBPM}/>}/>
+                                                             setBPM={setBPM}
+                                                             setTranscription={setTranscription}/>}/>
                         <Route path="/lyrics" element={<Lyrics audioUrl={selectedAudio}
                                                                setSelectedLyric={setSelectedLyric}
-                                                               backgroundUrl={selectedBackground}/>}/>
+                                                               backgroundUrl={selectedBackground}
+                                                               transcription={transcription}/>}/>
                         <Route path="/preview" element={<Export
                             audioSource={selectedAudio}
                             lyricSource={selectedLyric}
