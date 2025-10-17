@@ -1,5 +1,5 @@
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY ADITI
-// THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM
+// THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM and edited by jarrod zamora
 
 import "../styles/Audio.css";
 import {useRef, useState} from "react";
