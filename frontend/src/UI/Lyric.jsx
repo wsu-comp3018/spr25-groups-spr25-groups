@@ -2,28 +2,34 @@
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY JARROD
 // THE FOLLOWING JS CODE WAS THEN REFACTORED BY STEVEN USING CHATGPT FOR REACTJS
 
+
 import {useEffect, useMemo, useRef, useState} from "react";
 import "../styles/Lyric.css";
 
-export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl}) {
+export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, transcription}) {
     const fileClickRef = useRef(null);
     const [error, setError] = useState(null);
 
     const handleFile = (event) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            // if (!file.type.startsWith("audio/")) {
-            //     setError("Please select a correct file type (audio)");
-            //     return;
-            // }
-            const url = URL.createObjectURL(file);
-            setSelectedLyric(url);
-        }
-    }
+    const file = event.target.files?.[0];
+    if (!file) return;
 
-    const handleUploadClick = () => {
-        fileClickRef.current.click();
-    };
+    const url = URL.createObjectURL(file);
+
+    if (file.name.endsWith(".srt")) {
+        // read srt file as text and parse it to marked lyrics list
+        const reader = new FileReader();
+        reader.onload = () => {
+            const srtText = reader.result;
+            const parsedLyrics = parseSrtToMarkedLyrics(srtText);
+            setMarkedLyrics(parsedLyrics);
+        };
+        reader.readAsText(file);
+    } else {
+        // otherwise assume its audio
+        setSelectedLyric(url);
+    }
+};
 
     // element refs
     const playerRef = useRef(null);
@@ -140,13 +146,90 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl}) {
         return `[${m}:${s}]`;
     }
 
+    // this is for converting .srt ot .lrc (lyric format)
+    function srtToLrc(srtText) {
+        // starts by reformatting output into chunks
+        // split up whenever theres a blank line
+        const chunks = srtText.trim().split(/\n\n+/); 
+        // split chunk into single lines
+        const lrcLines = chunks.map(chunk => {
+            const lines = chunk.split("\n");
+            // skip chunks that arent valid (should be 3 lines per chunk: an index num, timestamp, and the lyric text)
+            if (lines.length < 3) return null;
+            // timestamp line 
+            const timeLine = lines[1].trim(); 
+            // the rest is lyrics
+            const lyricText = lines.slice(2).join(" "); 
+
+            // split by --> to separate start and end timed
+            const startTimeStr = timeLine.split(" --> ")[0]; 
+            const lrcTime = formatSrtTimeToLrc(startTimeStr);
+
+            // format as [mm:ss:xx]lyric (lrc format)
+            return `[${lrcTime}]${lyricText}`;
+            // remove the invalid chunks and join all the lines back together
+        }).filter(Boolean);
+        return lrcLines.join("\n");
+    }
+
+    // format from srt timestamp structure to lrc 
+    function formatSrtTimeToLrc(srtTime) {
+        // srt format: 00:00:05,300 (5 sec 30 millisec)
+        // split by comma to get the ms
+        const [hms, ms] = srtTime.split(",");
+        // split by :  to get the sec
+        const [hh, mm, ss] = hms.split(":").map(Number);
+        // calc total sec
+        const totalSeconds = hh * 3600 + mm * 60 + ss;
+        // div by 10 to get ms
+        const hundredths = Math.round(Number(ms) / 10);
+        // get mins by / total seconds by 60 and the remainder will be the seconds
+        const minPart = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+        const secPart = (totalSeconds % 60).toString().padStart(2, "0");
+        const hundredthsPart = hundredths.toString().padStart(2, "0");
+        // format lrc style
+        return `${minPart}:${secPart}.${hundredthsPart}`;
+    }
+
+    
+    function parseSrtToMarkedLyrics(srtText) {
+        const chunks = srtText.trim().split(/\n\n+/);
+        return chunks.map(chunk => {
+            const lines = chunk.split("\n");
+            // skip chunks that arent valid
+            if (lines.length < 3) return null;
+
+            // get the time range line and trim white space
+            const timeLine = lines[1].trim();
+            
+            // split by --> to separate start and end timed
+            const [startStr, endStr] = timeLine.split(" --> ");
+            // converts to seconds format
+            const start = srtTimeToSeconds(startStr);
+            const end = srtTimeToSeconds(endStr);
+            // make sure all the lines of the lyric line is together on the same line
+            const lyric = lines.slice(2).join(" ");
+
+            // return obj
+            return { start, end, lyric };
+        }).filter(Boolean);
+    }
+
+    function srtTimeToSeconds(srtTime) {
+        // convert the timestamps that srt comes up with into seconds (e.g saying 5.3 sec instead of 00:00:05,300) for the player
+        const [hms, ms] = srtTime.split(",");
+        const [hh, mm, ss] = hms.split(":").map(Number);
+        return hh * 3600 + mm * 60 + ss + Number(ms) / 1000;
+    }
+
+
     // ensure audio src updates when prop changes
     useEffect(() => {
-        if (playerRef.current && audioUrl) {
-            playerRef.current.src = audioUrl;
-            // letting onLoadedMetadata reset sliders when the file is ready
+        if (transcription) {
+            const parsed = parseSrtToMarkedLyrics(transcription);
+            setMarkedLyrics(parsed);
         }
-    }, [audioUrl]);
+    }, [transcription]);
 
     return (
         <>
@@ -165,13 +248,16 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl}) {
                                 className="audioPlayer"
                                 ref={playerRef}
                                 controls
+                                src={audioUrl}
                                 onLoadedMetadata={handleLoadedMetadata}
                                 onTimeUpdate={handleTimeUpdate}
                             />
 
                             {/* the dual slider */}
                             <div className="slider-container">
+                                {/* these are overlayaed on top of each other */}
                                 <div className="dual-slider">
+                                    {/* one for start and one for end */}
                                     <input
                                         type="range"
                                         id="startSlider"
@@ -193,28 +279,29 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl}) {
                                 </div>
                             </div>
 
-                            {/* labels */}
+                            {/* labels just to let the user know where their sliders are at, for lyric alignment */}
                             <div className="slider-labels">
-                <span>
-                  Start:{" "}
-                    <span id="startLabel" onDoubleClick={onStartLabelDblClick}>
-                    {formatTime(start)}
-                  </span>
-                </span>
                                 <span>
-                  End:{" "}
+                                Start:{" "}
+                                    <span id="startLabel" onDoubleClick={onStartLabelDblClick}>
+                                    {formatTime(start)}
+                                    </span>
+                                </span>
+                                <span>
+                                End:{" "}
                                     <span id="endLabel" onDoubleClick={onEndLabelDblClick}>
-                    {formatTime(end)}
-                  </span>
-                </span>
+                                    {formatTime(end)}
+                                    </span>
+                                </span>
                                 <span>
-                  Current:{" "}
+                                Current:{" "}
                                     <span id="currTimeLabel">{formatTime(currentTime)}</span> /{" "}
                                     <span id="durLabel">{formatTime(duration)}</span>
-                </span>
+                                </span>
                             </div>
 
                             {/* input + add button */}
+                            {/* changes to fit the whole width */}
                             <div className="row" style={{margin: "10px 0", gap: 8}}>
                                 <input
                                     type="text"
@@ -227,11 +314,7 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl}) {
                                     Mark timestamp & add lyric
                                 </button>
                             </div>
-                            <div className="row">
-                                <label className="btn b5" onClick={handleUploadClick}> Upload a file</label>
-                                <input id="lyricsUpload" type="file" style={{display: 'none'}}
-                                       onChange={handleFile} ref={fileClickRef}/>
-                            </div>
+                            
 
                             {/* marked lyrics list */}
                             <ul id="markedLyrics">
