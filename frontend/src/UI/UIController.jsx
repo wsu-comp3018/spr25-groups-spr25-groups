@@ -8,6 +8,8 @@ import Audio from "./Audio";
 import PrevNext from "./PrevNext";
 import {useState} from "react";
 import Export from "../RenderEngine/components/Export"
+import GemtracksSidebar from "./GemtracksSidebar";
+import GemtracksTopBar from "./GemtracksTopBar";
 
 export default function UIController() {
     const [selectedBackground, setSelectedBackground] = useState(null);
@@ -25,6 +27,8 @@ export default function UIController() {
     return (
         <Router>
             <div className="main">
+                <GemtracksTopBar/>
+                <GemtracksSidebar/>
                 <div className="wrap">
                     <TopBar/>
                     <p>Lyric Video Generator</p>

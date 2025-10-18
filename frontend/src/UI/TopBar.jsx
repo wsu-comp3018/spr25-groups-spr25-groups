@@ -10,8 +10,6 @@ export default function TopBar(){
                     <img src="/Logo.svg" alt="Gemtracks Logo" />
                 </a>
             </div>
-            <nav id="right-menu">
-            </nav>
         </div>
     );
 }
