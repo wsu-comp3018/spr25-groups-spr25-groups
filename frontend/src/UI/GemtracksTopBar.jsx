@@ -8,14 +8,12 @@ export default function GemtracksTopBar() {
     return (
         <header className={homeIndex.header}>
             <div className={cx(homeIndex.headerRow, homeIndex["v-center"])} id="header_items">
-                {/* mobile burger */}
                 <div className={cx(homeIndex["header__item"], homeIndex["item--left--mobile"], homeIndex.profile)} style={{ display: "none" }}>
                     <div className={homeIndex["mobile-menu-trigger"]}>
                         <span />
                     </div>
                 </div>
 
-                {/* left: logo */}
                 <div className={cx(homeIndex["header__item"], homeIndex["item--left"])}>
                     <div className={homeIndex.logo}>
                         <a aria-label="Gemtracks" href="https://www.gemtracks.com/">
@@ -24,7 +22,6 @@ export default function GemtracksTopBar() {
                     </div>
                 </div>
 
-                {/* search icon (hidden on very small screens per responsive rules) */}
                 <div className={cx(homeIndex["header__item"], homeIndex["item--left"], homeIndex.noSmallMobile)}>
                     <div className={homeIndex.logo}>
                         <i
@@ -43,12 +40,10 @@ export default function GemtracksTopBar() {
                     </div>
                 </div>
 
-                {/* center overlay slots (kept for layout parity) */}
                 <div className={cx(homeIndex["header__item"], homeIndex["item--center"])}>
                     <div className={homeIndex["menu-overlay"]} />
                 </div>
 
-                {/* seller menu */}
                 <div className={cx(homeIndex["header__item"], homeIndex["item--center"])}>
                     <div className={homeIndex["menu-overlay"]} />
                     <nav className={menu.menuSeller} id="right-menu">
@@ -65,7 +60,6 @@ export default function GemtracksTopBar() {
                     </nav>
                 </div>
 
-                {/* right: profile dropdown */}
                 <div id="dynamic" className={cx(homeIndex["header__item"], homeIndex["item--right"])}>
                     <div className={cx(homeIndex["header__item"], homeIndex["item--right"])}>
                         <div className={homeIndex["profile__main"]}>
@@ -82,7 +76,7 @@ export default function GemtracksTopBar() {
                                     </ul>
                                 </div>
                             </div>
-                        </div>{/* /.profile__main */}
+                        </div>
                     </div>
                 </div>
             </div>
