@@ -10,7 +10,7 @@ import drawText from "./helper/drawText";
 import drawLogo from "./helper/drawLogo";
 import "../../styles/Export.css";
 
-export default function Export({ audioSource, backgroundSource, lyricSource, visualiserSource }) {
+export default function Export({ audioSource, backgroundSource, lyricSource, visualiserSource, setErrorArr, bpm }) {
     const audioRef = useRef(null);
     const mediaStreamRef = useRef(null);
     const lyricParserRef = useRef(null);
@@ -136,6 +136,21 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
         setExportError(null);
         setIsExporting(true);
         setExportProgress(0);
+
+        const missing = [];
+
+        if (!audioSource) missing.push("audio");
+        if (!backgroundSource) missing.push("background");
+        if (!visualiserSource) missing.push("visualiser")
+
+        if (missing.length > 0) {
+            setErrorArr(missing);
+            setIsExporting(false);
+            setExportError("Please complete all the required steps highlighted in red.");
+            return;
+        }
+
+        setErrorArr([]);
 
         try {
             const canvas = canvasRef.current;
@@ -304,6 +319,11 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
 
     return (
         <div className="export-container">
+            {exportError && (
+                <div className="export-error">
+                    Error: {exportError}
+                </div>
+            )}
             <canvas
                 ref={canvasRef}
                 className="export-canvas"
@@ -330,6 +350,7 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
                     realtimeAnalyserNode={realtimeAnalyserNode}
                     visualiserSource={visualiserSource}
                     visualiserRef={visualiserRef}
+                    bpm={bpm}
                 />
                 <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef} />
                 <Logo logoSource="/images/Logo.jpg" logoRef={logoRef} />
@@ -338,16 +359,9 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
             <div className="export-controls">
                 <button
                     onClick={startExport}
-                    disabled={isExporting || !audioSource}
                     className="export-button">
                     {isExporting ? 'Exporting...' : 'Export Video'}
                 </button>
-
-                {exportError && (
-                    <div className="export-error">
-                        Error: {exportError}
-                    </div>
-                )}
             </div>
 
             {isExporting && (
