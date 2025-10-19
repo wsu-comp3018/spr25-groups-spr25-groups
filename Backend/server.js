@@ -2,6 +2,10 @@ import express from "express";
 import OpenAI from "openai";
 import dotenv from "dotenv";
 import cors from "cors";
+import fs from "fs";
+import multer from "multer";
+import path from "path";
+import { Readable } from "stream";
 
 dotenv.config();
 const app = express();
@@ -46,6 +50,38 @@ app.post("/generate-photo", async (req, res) => {
     } else {
       res.status(500).json({ error: "Failed to generate image" });
     }
+  }
+});
+
+// multer memory storage (also have a disk version if necessary)
+const upload = multer({ storage: multer.memoryStorage() });
+
+app.post("/transcribe-audio", upload.single("audio"), async (req, res) => {
+  try {
+    const { buffer, originalname } = req.file;
+    // trace statements in case theres issues, says size and if it gets the audio
+    console.log("trace: received audio file in mem:", originalname);
+    console.log("trace: buffer size:", buffer.length);
+
+    // wrap buffer in readable stream with a filename
+    const stream = Readable.from(buffer);
+    // make sure ai can understand the type
+    stream.path = originalname; 
+
+    const transcription = await openai.audio.transcriptions.create({
+      model: "whisper-1",
+      file: stream, // pass readable stream
+      response_format: "srt" // specified srt (subrip, the subtitle format)
+    });
+
+    // send result of transcription
+    console.log("trace: transcription worked");
+    res.json({ transcription: transcription?.text || transcription });
+
+    // error handling
+  } catch (error) {
+    console.error("trace: transcription error:", error);
+    res.status(500).json({ error: "transcription failed" });
   }
 });
 
