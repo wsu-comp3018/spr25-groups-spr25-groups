@@ -37,6 +37,8 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
         }
     }, [lyricSource]);
 
+    <div ref={lineRef} style={{ display: "none" }} />
+
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
