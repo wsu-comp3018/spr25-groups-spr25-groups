@@ -32,8 +32,34 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
 
     useEffect(() => {
         if (lyricSource) {
-            lyricParserRef.current = new Liricle();
-            lyricParser({ lyricParserRef, lyricSource, lineRef });
+            // support two kinds of lyricSource:
+            // - array of {start,end,lyric} objects from lyrics.jsx
+            // - any other source handled by existing liricle parser
+            if (Array.isArray(lyricSource)) {
+                // in-memory sync implementation
+                // The renderer expects lineRef.current to be a lyric object with at least { time, text } 
+                lyricParserRef.current = {
+                    sync: (offset) => {
+                        try {
+                            const current = lyricSource.find(l => offset >= l.start && offset <= l.end);
+                            if (current) {
+                                // set lineRef to object similar to liricles line
+                                // include end so drawText can listen to correct duration
+                                lineRef.current = { time: current.start, end: current.end, text: current.lyric };
+                            } 
+                            else {
+                                // clear
+                                lineRef.current = { time: 0, end: 0, text: "" };
+                            }
+                        } catch (e) {
+                            console.error('Lyric sync (array) error:', e);
+                        }
+                    }
+                };
+            } else {
+                lyricParserRef.current = new Liricle();
+                lyricParser({ lyricParserRef, lyricSource, lineRef });
+            }
         }
     }, [lyricSource]);
 
@@ -354,6 +380,8 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
                 />
                 <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef} />
                 <Logo logoSource="/images/Logo.jpg" logoRef={logoRef} />
+                {/* hidden container used by lyric sync */}
+                <div ref={lineRef} style={{ display: "none" }} />
             </div>
 
             <div className="export-controls">
