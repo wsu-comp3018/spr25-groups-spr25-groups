@@ -248,8 +248,7 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, trans
             <div className="wrap">
                 <div className="card">
                     <div className="ch">
-                        <b>Upload Media</b>
-                        <div className="hint">Add audio and mark lyrics with slider timestamps.</div>
+                        <b>Align Lyrics</b>
                     </div>
 
                     <div className="ct" style={{marginTop: 16}}>
@@ -346,21 +345,6 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, trans
                                 <div id="currLyric" className="lyric-text">{currentLyric}</div>
                             </div>
                             <button className="btn bS" onClick={handleSaveLyrics}>Save Lyrics</button>
-                            <button
-                                    className="btn bS"
-                                    onClick={() => {
-                                        const blob = new Blob(
-                                            [markedLyrics.map(({ start, lyric }) => `[${formatLrcTime(start)}]${lyric}`).join("\n")],
-                                            { type: "text/plain" }
-                                        );
-                                        const a = document.createElement("a");
-                                        a.href = URL.createObjectURL(blob);
-                                        a.download = "lyrics.lrc";
-                                        a.click();
-                                    }}
-                                    >
-                                    Download .lrc
-                                    </button>
                         </div>
                     </div>
                 </div>

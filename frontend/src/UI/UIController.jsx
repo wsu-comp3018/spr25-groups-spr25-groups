@@ -1,4 +1,3 @@
-import TopBar from "./TopBar";
 import Stepper from "./Stepper";
 import "../styles/UIController.css"
 import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
@@ -32,7 +31,6 @@ export default function UIController() {
                 <GemtracksTopBar/>
                 <GemtracksSidebar/>
                 <div className="wrap">
-                    <TopBar/>
                     <p>Lyric Video Generator</p>
                     <Stepper errorArr={errorArr}/>
 
