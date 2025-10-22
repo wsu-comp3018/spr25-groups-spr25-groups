@@ -55,8 +55,8 @@ export default function TopBar() {
 
             {!me ? (
               <ul className="submenu sub__menu sub__menu__one__col">
-                <li className="g-submenu-item"><a href="/Authentication/public/login.html">Login</a></li>
-                <li className="g-submenu-item"><a href="/Authentication/public/register.html">Sign Up</a></li>
+                <li className="g-submenu-item"><a href="spr25-groups-spr25-groups/frontend/Authentication/public/login.html">Login</a></li>
+                <li className="g-submenu-item"><a href="spr25-groups-spr25-groups/frontend/Authentication/public/register.html">Sign Up</a></li>
               </ul>
             ) : (
               <ul className="submenu sub__menu sub__menu__one__col">
