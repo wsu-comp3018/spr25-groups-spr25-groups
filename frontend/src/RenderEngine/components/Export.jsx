@@ -10,7 +10,7 @@ import drawText from "./helper/drawText";
 import drawLogo from "./helper/drawLogo";
 import "../../styles/Export.css";
 
-export default function Export({ audioSource, backgroundSource, lyricSource, visualiserSource, setErrorArr, bpm }) {
+export default function Export({ audioSource, backgroundSource, lyricSource, visualiserSource, setErrorArr, bpm, isSubscribed = false }) {
     const audioRef = useRef(null);
     const mediaStreamRef = useRef(null);
     const lyricParserRef = useRef(null);
@@ -120,7 +120,7 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
             }
 
             if (logoRef.current) {
-                drawLogo(contextRef, canvasRef, logoRef, offset);
+                drawLogo(contextRef, canvasRef, logoRef, offset, isSubscribed);
             }
 
             if (lineRef.current) {
@@ -140,7 +140,7 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
                 cancelAnimationFrame(animationFrameRef.current);
             }
         };
-    }, [isExporting]);
+    }, [isExporting, isSubscribed]);
 
     const chooseMimeType = () => {
         const candidates = [
@@ -341,7 +341,7 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
             audio.removeEventListener('pause', handlePause);
             audio.removeEventListener('seeking', handleSeeking);
         };
-    }, [audioRef.current, isExporting]);
+    }, [isExporting]);
 
     return (
         <div className="export-container">
