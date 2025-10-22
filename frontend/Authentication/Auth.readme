@@ -1,0 +1,106 @@
+Authentication — Logic & Deployment (Final Version)
+
+1. What this does?
+
+Implements user registration and login using an Express backend.
+Passwords are securely hashed using bcrypt (12 salt rounds).
+On successful login or registration, the server sets an httpOnly JWT cookie — no tokens are ever stored in JavaScript.
+The frontend (login.html, register.html) interacts with the API and then redirects users to the visuals page (visuals.html or visuals.jsx).
+Premium logic: /auth/me returns { id, email, plan }; the app checks the user’s plan to decide whether the watermark toggle can be disabled.
+
+2. Endpoints & Flow.
+
+POST /auth/register
+
+Input: { email, password }
+
+Logic:
+Reject if fields are missing or email already exists.
+
+Hash password → bcrypt.hash(password, 12).
+
+Create a new user with plan 'free'.
+
+Sign a JWT and set as an httpOnly cookie.
+
+Output: { id, email, plan }
+
+POST /auth/login
+
+Input: { email, password }
+
+Logic:
+Find user by email.
+
+Compare passwords via bcrypt.compare().
+
+On success, issue an httpOnly cookie with JWT.
+
+(Security) Rate-limited: 5 attempts / 10 minutes per IP.
+
+Output: { id, email, plan }
+
+GET /auth/me
+
+Logic:
+Verifies JWT cookie and returns user info.
+
+Use:
+Detect logged-in session and determine user plan (free or premium).
+
+POST /auth/logout
+
+Logic:
+
+Clears the cookie to sign the user out.
+
+POST /export
+
+Input: { watermarkDisabled: boolean }
+
+Logic:
+
+applyWatermark = !isPremium || !watermarkDisabled
+
+Output: { jobId, applyWatermark }
+
+3. Frontend Integration
+
+login.html → Calls /auth/login, sets cookie, redirects to visuals.html or visuals.jsx.
+register.html → Calls /auth/register, sets cookie, auto-logs in, and redirects similarly.
+LogoToggle.jsx + renderAuth.jsx →
+LogoToggle.jsx fetches /auth/me to determine if the user is premium and updates localStorage preference for watermark.
+renderAuth.jsx listens for app:wm-change and enforces the rule:
+applyWatermark = !(premium && user_wants_disabled)
+Team Note: When React routing is fully integrated, update the redirects to /visuals route instead of static .html files.
+
+4. Security (meets “hashed passwords” requirement)
+-  Passwords hashed with bcrypt.hash(password, 12)
+-  Login verified using bcrypt.compare()
+- Cookies: httpOnly, sameSite: 'lax', secure: true in production
+- Rate-limited login (5 tries / 10 minutes)
+- JWT never exposed to frontend JS
+Note: In production: must run over HTTPS or cookies won’t set with secure: true.
+
+How to Run Locally: 
+Step 1 — Go to Authentication folder
+cd Authentication
+
+Step 2 — Install dependencies
+npm install
+
+Step 3 — Start the server
+npm start
+
+Expected output:
+ API on :3000
+
+Step 4 — Open browser and visit
+http://localhost:3000/login.html
+
+Step 5 — Demo credentials
+Email: demo@example.com
+Password: demo123
+
+
+

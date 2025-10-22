@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Lyric Video Generator — Login</title>
+  <style>
+    :root{
+      --ink:#0b1220; --muted:#64748b; --line:#e2e8f0; --bg:#ffffff; --card:#ffffff;
+      --shadow:0 8px 24px rgba(2,8,23,.08); --p:#2563eb; --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    .wrap{max-width:420px;margin:48px auto;padding:16px}
+    .card{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+    .ch{padding:14px 16px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .ct{padding:16px}
+    label{display:block;font-weight:600;margin:8px 0 6px}
+    input[type="email"],input[type="password"]{
+      width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px
+    }
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .btn{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff;font-weight:600}
+    .btn.primary{background:var(--p);border-color:var(--p);color:#fff;width:100%}
+    .muted{color:var(--muted);font-size:13px}
+    .error{margin-top:8px;font-size:13px;color:var(--danger)}
+    .top{display:flex;justify-content:center;margin-bottom:12px}
+    .brand img{height:34px;width:auto}
+    .small-link{color:var(--p);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top brand"><img src="./frontend/public/images/Logo.jpg" alt="Gemtracks Logo"/></div>
+
+    <div class="card">
+      <div class="ch">
+        <b>Welcome back</b>
+        <span class="muted">Log in to continue</span>
+      </div>
+      <div class="ct">
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="you@example.com"/>
+
+          <label for="password" style="margin-top:12px">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••"/>
+
+          <div class="row" style="margin:12px 0 4px">
+            <a class="small-link" href="./register.html">Create account</a>
+            <a class="small-link" href="#" id="show-password">Show</a>
+          </div>
+
+          <button class="btn primary" id="login-btn" type="submit">Log in</button>
+          <p class="error" id="err" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:12px;text-align:center">
+      Already signed in? <a class="small-link" href="./visuals.html">Go to Visuals</a>
+    </p>
+  </div>
+
+  <script>
+  // TEAM NOTE: If already logged in, send user directly to visuals page.
+  // CONNECT HERE → visuals.jsx (main entry point after authentication)
+  (async function autoRedirectIfLoggedIn(){
+    try{
+      const r = await fetch('/auth/me', {credentials:'include'});
+      if (r.ok) window.location = '/visuals.html';
+    }catch(e){}
+  })();
+
+  // Password visibility toggle
+  document.getElementById('show-password').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const p = document.getElementById('password');
+    p.type = (p.type === 'password') ? 'text' : 'password';
+    e.target.textContent = (p.type === 'password') ? 'Show' : 'Hide';
+  });
+
+  // TEAM NOTE: Handle login request securely via Express backend
+  // Passwords are hashed server-side (bcrypt, 12 salt rounds)
+  // CONNECT HERE → After successful login, redirect to visuals.html / visuals.jsx
+  document.getElementById('login-form').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const err = document.getElementById('err');
+    err.hidden = true; err.textContent = '';
+
+    try{
+      const res = await fetch('/auth/login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        credentials:'include', // ensures httpOnly cookie is saved securely
+        body: JSON.stringify({ email, password })
+      });
+      if(!res.ok){
+        const data = await res.json().catch(()=>({msg:'Invalid email or password'}));
+        err.textContent = data.msg || 'Invalid email or password';
+        err.hidden = false;
+        return;
+      }
+      // Redirect to Visuals after successful login
+      window.location = '/visuals.html';
+    }catch(ex){
+      err.textContent = 'Network error. Please try again.';
+      err.hidden = false;
+    }
+  });
+  </script>
+</body>
+</html>
