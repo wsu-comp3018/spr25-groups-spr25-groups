@@ -50,6 +50,7 @@ Open **index.html** directly in your browser.
 ---
 
 ## Contributors
-- **Aditi Patel** – UI Skeleton  
-- Team Members – Functionality Integration
- **Hi Team please add your names accordingly as you go**
+- **Aditi Patel** 
+- **Mobeena Petr**
+- **Steven Pham **
+- **Jarrod Zamora  ** 
