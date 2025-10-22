@@ -1,5 +1,3 @@
-import "../styles/TopBar.css";
-
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY ADITI
 // THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM 
 // BELOW ARE CHANGES MADE BY ADITI ON: 22nd OCT, 2025. 
@@ -62,7 +60,6 @@ export default function TopBar() {
               </ul>
             ) : (
               <ul className="submenu sub__menu sub__menu__one__col">
-                {/* If Visuals is a React route, use "/" */}
                 <li className="g-submenu-item"><a href="/">Go to Visuals</a></li>
                 <li className="g-submenu-item">
                   <a href="#" role="button" onClick={onLogout}>Log out</a>
