@@ -205,6 +205,4 @@ app.get("/health", (req, res) => {
 const PORT = process.env.PORT || 5000; // ✅ Changed to 5000 to match frontend
 app.listen(PORT, () => {
   console.log(`🚀 Server running at http://localhost:${PORT}`);
-  console.log(`CORS origin: ${FRONTEND_ORIGIN}`);
-  console.log(`Static auth pages served from: ${AUTH_PUBLIC_DIR}`);
 });
