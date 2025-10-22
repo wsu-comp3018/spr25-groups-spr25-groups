@@ -18,11 +18,15 @@ export default function drawText(canvasContextRef, lineRef, x, y, offset) {
     canvasContext.shadowOffsetX = 10;
     canvasContext.shadowOffsetY = 0;
 
-    const startTime = offset - lineRef.current.time;
+    const line = lineRef.current || { time: 0, end: 0, text: '' };
 
-    if (startTime <= 4) {
+    const startTime = offset - (line.time || 0);
+    // choose the end time when its provided
+    const duration = (typeof line.end === 'number' && line.end > line.time) ? (line.end - line.time) : 4;
+
+    if (startTime >= 0 && startTime <= duration) {
         for (let i = 0; i < 3; i++) {
-            canvasContext.fillText(lineRef.current.text, x, y/1.05);
+            canvasContext.fillText(line.text || '', x, y/1.05);
         }
     }
     canvasContext.restore();
