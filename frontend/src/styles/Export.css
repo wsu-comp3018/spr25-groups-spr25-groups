@@ -9,6 +9,8 @@
     border: 1px solid #ccc;
     background: #000;
     margin-bottom: 10px;
+    width: 95%;
+    height: auto;
 }
 
 .export-overlay {

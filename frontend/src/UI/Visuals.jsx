@@ -67,8 +67,10 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
             setSelectedTemplate(null);
             setSelectedImage(chosen);
             setSelectedBackground(chosen);
+            setPreview(null);
+            setAiImage(null);
             setLibraryOpen(false);
-            removeError('visuals');
+            removeError("visuals");
         } else {
             alert("Please generate or upload an image first");
         }
@@ -146,9 +148,9 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
                 </div>
 
                 {/* Background launcher + nav */}
-                <div className="card-background" style={{marginBottom: 16}}>
+                <div className="card-background-theme" style={{marginBottom: 16}}>
                     <div className="ch"><b>Background Theme</b></div>
-                    {selectedImage && <img className="chosen-image" src={selectedImage}/>}
+                    {selectedImage && <img className="visuals-chosen-image" src={selectedImage}/>}
                     <button className={isError ? "btn-red" : "btn-blue"} id="openBg" onClick={onLibraryPanelClick}>Select an image</button>
                 </div>
 

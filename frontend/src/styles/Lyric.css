@@ -2,8 +2,15 @@
 
 /* 2 tab spaces cause i originally wrote it on the index file. will fix later */
 
-hint {margin-bottom:4px;}
-.audioPlayer {width:100%;margin:10px 0 16px 0;}
+hint {
+    margin-bottom: 4px;
+}
+
+.audioPlayer {
+    width: 95%;
+    margin: 10px auto;
+    display: block;
+}
 
 /* input area for users lyric line */
 input[type="text"], textarea {
@@ -67,6 +74,11 @@ input[type="text"], textarea {
     cursor: pointer;
     z-index: 3;
     position: relative;
+}
+
+#startSlider {
+    position: relative;
+    z-index: 2;
 }
 
 .dual-slider input[type=range]#endSlider::-webkit-slider-thumb {
@@ -162,14 +174,16 @@ input[type="text"], textarea {
 
 /* lyric on display, the black player */
 #lyricDisplay {
-    width: 100%;
+    width: 95%;
     aspect-ratio: 16 / 9;
     color: #fff;
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 10px;
-    margin: 20px 0;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
 }
 
 /* the centered lyric mimicking the actual visualiser */
@@ -203,7 +217,7 @@ input[type="text"], textarea {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,.4);
+    background: rgba(0, 0, 0, .4);
     z-index: 1;
 }
 
@@ -213,6 +227,29 @@ input[type="text"], textarea {
     color: #fff;
     font-size: 24px;
     text-align: center;
-    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
     padding: 1rem;
+}
+
+.btn-save-lyrics {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    display: block;
+    margin: 10px auto;
+}
+
+.unsaved-warning {
+    font-weight: bold;
+    color: red;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    align-items: center;
+    width: 100%;
+    text-align: center;
 }

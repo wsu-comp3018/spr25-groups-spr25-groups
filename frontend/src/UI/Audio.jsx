@@ -1,33 +1,51 @@
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY ADITI
-// THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM
+// THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM and edited by jarrod zamora
 
-import "../styles/Audio.css"
+import "../styles/Audio.css";
 import {useRef, useState} from "react";
 
-export default function Upload({setSelectedAudio, setBPM, isError, removeError}) {
+export default function Upload({ setSelectedAudio, setBPM, setTranscription }) {
     const fileClickRef = useRef(null);
     const [error, setError] = useState(null);
     const [fileName, setFileName] = useState("Choose file (MP3/WAV)");
 
-    const handleFile = (event) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            if (!file.type.startsWith("audio/")) {
-                setError("Please select a correct file type (audio)");
-                return;
-            }
-            const url = URL.createObjectURL(file);
-            setFileName(file.name);
-            setSelectedAudio(url);
-            removeError('audio');
-        }
+  const handleFile = (event) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (!file.type.startsWith("audio/")) {
+        setError("Please select a correct file type (audio)");
+        return;
+      }
+
+      const url = URL.createObjectURL(file);
+      setFileName(file.name);
+      setSelectedAudio(url);
+
+      // send to backend to get transcription
+      const formData = new FormData();
+      formData.append("audio", file);
+
+      fetch("http://localhost:5000/transcribe-audio", {
+        method: "POST",
+        body: formData,
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          console.log("trace: transcription result:", data.transcription);
+          setTranscription(data.transcription); 
+        })
+        .catch((err) => {
+          console.error("trace: transcription failed:", err);
+          setError("transcription failed");
+        });
     }
+  };
 
-    const handleUploadClick = () => {
-        fileClickRef.current.click();
-    };
+  const handleUploadClick = () => {
+    fileClickRef.current.click();
+  };
 
-    const handleBPM = (event) => {
+  const handleBPM = (event) => {
         const bpm = event.target.value;
         if (bpm && (bpm <= 10 || bpm >= 200)) {
             setError("Please enter a BPM between 10 and 200");
@@ -37,7 +55,8 @@ export default function Upload({setSelectedAudio, setBPM, isError, removeError})
         }
     }
 
-    return (
+
+  return (
         <>
             <div className="wrap">
                 {/* Upload Card */}
@@ -45,7 +64,7 @@ export default function Upload({setSelectedAudio, setBPM, isError, removeError})
                     <div className="ch">
                         <b>Upload Media</b>
                         {<div className="error">{error}</div>}
-                        <span className="small">Add audio only. Enter lyrics in the next step (no timestamps).</span>
+                        <span className="small">Add audio</span>
                     </div>
                     <div className="ct">
                         <div className="grid2">
@@ -53,7 +72,7 @@ export default function Upload({setSelectedAudio, setBPM, isError, removeError})
                                 <label htmlFor="audio-input">Audio file</label>
 
                                 {/* Clickable drop area */}
-                                <div className={isError ? "upload-red" : "upload"} id="audio-drop" role="button" tabIndex={0} aria-describedby="audio-help">
+                                <div className="upload" id="audio-drop" role="button" tabIndex={0} aria-describedby="audio-help">
                                     <span className="small" id="audio-help" onClick={handleUploadClick}>{fileName}</span>
                                 </div>
 
