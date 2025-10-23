@@ -35,14 +35,19 @@ app.post("/generate-photo", async (req, res) => {
       model: "dall-e-3",        // ✅ Correct model name
       prompt,
       n: 1,
-      size: "1024x1024",        // ✅ DALL-E 3 supports this size
+      size: "1792x1024",        // ✅ DALL-E 3 supports this size
       quality: "standard",      // ✅ Optional: "standard" or "hd"
       response_format: "url",
     });
 
     const imageUrl = response.data[0].url;
-    res.json({ imageUrl });
-    console.log("Generated image URL:", imageUrl);
+    const r = await fetch(imageUrl, { redirect: "follow" });
+    if (!r.ok) return res.status(502).json({ error: "Upstream image fetch failed" });
+
+    const ct = r.headers.get("content-type") || "image/png";
+    res.setHeader("Access-Control-Allow-Origin", "http://localhost:3000");
+    res.setHeader("Content-Type", ct);
+    Readable.fromWeb(r.body).pipe(res);
     
   } catch (error) {
     console.error("Error generating image:", error.message);

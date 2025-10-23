@@ -15,14 +15,11 @@ export default function AIImageGenerator({ prompt, setImageUrl, isSubmitted }) {
                 const res = await fetch("http://localhost:5000/generate-photo", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ prompt })
+                    body: JSON.stringify({ prompt }),
                 });
-                const data = await res.json();
-                if (data.imageUrl) {
-                    setImageUrl(data.imageUrl);
-                } else {
-                    setError(data.error || "Unknown error");
-                }
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const blob = await res.blob();
+                setImageUrl(URL.createObjectURL(blob));
             } catch (err) {
                 setError("Network error");
             }
