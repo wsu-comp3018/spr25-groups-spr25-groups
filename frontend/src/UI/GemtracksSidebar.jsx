@@ -6,6 +6,7 @@ import mainmenu from "../styles/GemtracksStyles/mainmenu.module.css";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
+// Gemtracks Side Bar (imported from website)
 export default function GemtracksSidebar() {
     return (
         <div className={cx(homeIndex["gemtracks-sidebar"], homeResponsive.noMobile)}>

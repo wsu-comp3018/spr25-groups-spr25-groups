@@ -4,6 +4,9 @@
 import "../styles/Preview.css";
 import RenderEngine from "../RenderEngine/RenderEngine";
 
+// preview component
+// displays a final render preview of the lyric video before exporting.
+// passes selected audio, lyrics, background, and visualiser to the render engine.
 export default function Preview({audioUrl, lyricUrl, backgroundUrl, visualiserUrl}) {
     return (
         <>
