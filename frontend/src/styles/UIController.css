@@ -1,5 +1,4 @@
 .main {
-    margin-top: 1%;
     width: 100%;
     min-height: 100vh;
     display: flex;
@@ -16,6 +15,7 @@
     padding: 0 16px;
 }
 
+
 p {
     font-weight: bold;
     font-size: 1.5rem;
@@ -24,4 +24,31 @@ p {
 .prevNext {
     display: flex;
     justify-content: flex-end;
+}
+
+/* gemtracks bars stuff */
+:root {
+    --gt-sidebar-width: 220px;
+    --gt-topbar-height: 56px;
+}
+
+.main {
+    box-sizing: border-box;
+    padding-top: var(--gt-topbar-height);
+}
+
+.wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    width: calc(100% - var(--gt-sidebar-width));
+    margin-left: var(--gt-sidebar-width);
+    padding: 0 16px;
+}
+
+@media (max-width: 1024px) {
+    .wrap {
+        width: 100%;
+        margin-left: 0;
+        padding: 0 12px;
+    }
 }

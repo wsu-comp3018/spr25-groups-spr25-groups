@@ -10,7 +10,7 @@ import drawText from "./helper/drawText";
 import drawLogo from "./helper/drawLogo";
 import "../../styles/Export.css";
 
-export default function Export({ audioSource, backgroundSource, lyricSource, visualiserSource }) {
+export default function Export({ audioSource, backgroundSource, lyricSource, visualiserSource, setErrorArr, bpm, isSubscribed = false }) {
     const audioRef = useRef(null);
     const mediaStreamRef = useRef(null);
     const lyricParserRef = useRef(null);
@@ -32,8 +32,34 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
 
     useEffect(() => {
         if (lyricSource) {
-            lyricParserRef.current = new Liricle();
-            lyricParser({ lyricParserRef, lyricSource, lineRef });
+            // support two kinds of lyricSource:
+            // - array of {start,end,lyric} objects from lyrics.jsx
+            // - any other source handled by existing liricle parser
+            if (Array.isArray(lyricSource)) {
+                // in-memory sync implementation
+                // The renderer expects lineRef.current to be a lyric object with at least { time, text } 
+                lyricParserRef.current = {
+                    sync: (offset) => {
+                        try {
+                            const current = lyricSource.find(l => offset >= l.start && offset <= l.end);
+                            if (current) {
+                                // set lineRef to object similar to liricles line
+                                // include end so drawText can listen to correct duration
+                                lineRef.current = { time: current.start, end: current.end, text: current.lyric };
+                            } 
+                            else {
+                                // clear
+                                lineRef.current = { time: 0, end: 0, text: "" };
+                            }
+                        } catch (e) {
+                            console.error('Lyric sync (array) error:', e);
+                        }
+                    }
+                };
+            } else {
+                lyricParserRef.current = new Liricle();
+                lyricParser({ lyricParserRef, lyricSource, lineRef });
+            }
         }
     }, [lyricSource]);
 
@@ -94,7 +120,7 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
             }
 
             if (logoRef.current) {
-                drawLogo(contextRef, canvasRef, logoRef, offset);
+                drawLogo(contextRef, canvasRef, logoRef, offset, isSubscribed);
             }
 
             if (lineRef.current) {
@@ -114,7 +140,7 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
                 cancelAnimationFrame(animationFrameRef.current);
             }
         };
-    }, [isExporting]);
+    }, [isExporting, isSubscribed]);
 
     const chooseMimeType = () => {
         const candidates = [
@@ -136,6 +162,21 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
         setExportError(null);
         setIsExporting(true);
         setExportProgress(0);
+
+        const missing = [];
+
+        if (!audioSource) missing.push("audio");
+        if (!backgroundSource) missing.push("background");
+        if (!visualiserSource) missing.push("visualiser")
+
+        if (missing.length > 0) {
+            setErrorArr(missing);
+            setIsExporting(false);
+            setExportError("Please complete all the required steps highlighted in red.");
+            return;
+        }
+
+        setErrorArr([]);
 
         try {
             const canvas = canvasRef.current;
@@ -300,10 +341,15 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
             audio.removeEventListener('pause', handlePause);
             audio.removeEventListener('seeking', handleSeeking);
         };
-    }, [audioRef.current, isExporting]);
+    }, [isExporting]);
 
     return (
         <div className="export-container">
+            {exportError && (
+                <div className="export-error">
+                    Error: {exportError}
+                </div>
+            )}
             <canvas
                 ref={canvasRef}
                 className="export-canvas"
@@ -330,24 +376,20 @@ export default function Export({ audioSource, backgroundSource, lyricSource, vis
                     realtimeAnalyserNode={realtimeAnalyserNode}
                     visualiserSource={visualiserSource}
                     visualiserRef={visualiserRef}
+                    bpm={bpm}
                 />
                 <Background backgroundSource={backgroundSource} backgroundRef={backgroundRef} />
                 <Logo logoSource="/images/Logo.jpg" logoRef={logoRef} />
+                {/* hidden container used by lyric sync */}
+                <div ref={lineRef} style={{ display: "none" }} />
             </div>
 
             <div className="export-controls">
                 <button
                     onClick={startExport}
-                    disabled={isExporting || !audioSource}
                     className="export-button">
                     {isExporting ? 'Exporting...' : 'Export Video'}
                 </button>
-
-                {exportError && (
-                    <div className="export-error">
-                        Error: {exportError}
-                    </div>
-                )}
             </div>
 
             {isExporting && (

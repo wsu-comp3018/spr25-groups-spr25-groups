@@ -13,7 +13,7 @@ import "../styles/App.css"
 // Render Engine function
 // This function combines the audio, background, visualiser, logo and lyrics all into
 // one video
-export default function RenderEngine({audioSource, backgroundSource, lyricsSource, visualiserSource}) {
+export default function RenderEngine({audioSource, backgroundSource, lyricsSource, visualiserSource, isSubscribed = false}) {
 
     // references to html element
     const audioRef = useRef(null);
@@ -62,9 +62,6 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
         // playback time in seconds
         let offset = 0;
 
-        // device pixel ratio, used to scale up resolution for higher quality monitors
-        const dpr = window.devicePixelRatio;
-
         const resizeCanvas = () => {
             const rect = canvas.getBoundingClientRect();
             const dpr = window.devicePixelRatio || 1;
@@ -110,9 +107,9 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
                 canvasContext.drawImage(visualiserRef.current, offsetX, 0, rect.width / 1.4, rect.height);
             }
 
-            // Draw the GEMTRACKS logo as a watermark (behind text)
+            // Draw the GEMTRACKS logo as a watermark (behind text) - hidden for subscribed users
             if (logoRef.current) {
-                drawLogo(contextRef, canvasRef, logoRef, offset);
+                drawLogo(contextRef, canvasRef, logoRef, offset, isSubscribed);
             }
 
             if (lineRef.current !== null) {
@@ -124,7 +121,7 @@ export default function RenderEngine({audioSource, backgroundSource, lyricsSourc
             requestAnimationFrame(draw);
         }
         requestAnimationFrame(draw);
-    }, [])
+    }, [lyricsSource, isSubscribed])
 
     return (
         <>

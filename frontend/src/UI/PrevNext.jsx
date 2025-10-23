@@ -5,7 +5,7 @@ export default function PrevNext() {
     const location = useLocation();
 
     const steps = [
-        {text: "Visuals", url: "/visuals"}, {text: "Audio", url: "/audio"},
+        {text: "Visuals", url: "/"}, {text: "Audio", url: "/audio"},
         {text: "Lyrics", url: "/lyrics"}, {text: "Preview", url: "/preview"}
     ];
 

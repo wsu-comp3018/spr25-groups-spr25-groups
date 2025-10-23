@@ -1,0 +1,106 @@
+@media only screen and (min-width: 768px) {
+    .w-md-50 {
+        width: 50%;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .faq__container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0;
+    }
+
+    .greenPrice {
+        background-color: #96bc34 !important;
+    }
+
+    .noMobile {
+        display: none;
+    }
+
+    .gemtracks-wrapper {
+        width: 100%;
+    }
+
+    .showMobile {
+        display: block;
+    }
+
+    .w-md-50 {
+        width: 100%;
+    }
+
+    .swiper-container::before,
+    .swiper-container::after {
+        width: 0;
+    }
+
+    .table-1 td {
+        padding: 0.75rem;
+        font-size: 1.25rem !important;
+    }
+
+    .table-1 .fa-2xl {
+        font-size: 0.75rem;
+    }
+}
+
+@media only screen and (min-width: 524px) {
+    .my-50 {
+        margin: 3.12rem 0;
+    }
+}
+@media only screen and (max-width: 524px) {
+
+    .gtbeats-title {
+        padding-left: 0 !important;
+    }
+ 
+    .section {
+        padding: 3.12rem 0;
+    }
+
+    .my-50 {
+        margin: 1.25rem 0 ;
+    }
+
+    .gtbeats-download-link-mobile {
+        padding: 5px;
+    }
+
+    .price.greenPrice {
+        line-height: 1.2em;
+    }
+
+    .price a {
+        top: 0;
+    }
+
+    .fs-heading-compare {
+        font-size: 3.75rem;
+        margin-right: 50px;
+    }
+
+    .ribbon span {
+        padding: 8px 0;
+    }
+
+    .fs-heading-hero {
+        font-size: 4rem !important;
+    }
+
+    .trusted-users img {
+        width: 2rem !important;
+        height: 2rem !important;
+    }
+
+    .table-1 td {
+        padding: 0.75rem;
+        font-size: 1rem !important;
+    }
+
+    .table-1 .fa-2xl {
+        font-size: 1rem;
+    }
+}
