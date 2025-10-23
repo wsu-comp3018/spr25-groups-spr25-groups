@@ -5,7 +5,11 @@ import AIImageGenerator from "../RenderEngine/components/AIImageGenerator";
 // NOTE ALL HTML AND CSS STYLE DESIGNS BELOW WERE MADE BY ADITI
 // THE FOLLOWING JS CODE WAS WRITTEN BY STEVEN PHAM
 
-export default function Visuals({setVisualiserChoice, setSelectedBackground, isError, removeError}) {
+// visuals component
+// allows users to choose a visualiser animation and background (template, upload, or ai-generated).
+// manages image selection, ai generation, and background preview state.
+export default function Visuals({ setVisualiserChoice, setSelectedBackground, isError, removeError }) {
+    // ui and state management hooks
     const [selectedVisualiser, setSelectedVisualiser] = useState("ringfire");
     const [libraryOpen, setLibraryOpen] = useState(false);
     const [libraryTab, setLibraryTab] = useState("upload");
@@ -14,10 +18,13 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
     const [selectedImage, setSelectedImage] = useState(null);
     const [selectedTemplate, setSelectedTemplate] = useState(null);
 
+    // ai generation state
     const [aiPrompt, setAiPrompt] = useState("");
     const [aiImage, setAiImage] = useState(null);
     const [submit, setSubmit] = useState(0);
 
+    // handle visualiser selection
+    // updates visualiser type and removes related error
     const onVisualiserClick = (id) => {
         const visualiserPaths = {
             ringfire: "/visualisers/circleoutput.webm",
@@ -30,30 +37,36 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
 
         if (path) {
             setVisualiserChoice(path);
-            removeError("visuals")
+            removeError("visuals");
         }
-    }
+    };
 
+    // toggles the background library modal visibility
     const onLibraryPanelClick = () => {
         setLibraryOpen(!libraryOpen);
-    }
+    };
 
+    // opens the hidden file input for manual upload
     const onUploadClick = () => {
         fileClickRef.current.click();
-    }
+    };
 
+    // handles file selection and creates a preview url
     const handleFile = (event) => {
         const file = event.target.files?.[0];
         if (file) {
             const url = URL.createObjectURL(file);
             setPreview(url);
         }
-    }
+    };
 
+    // triggers ai image generation
     const onGenerate = () => {
         setSubmit((prev) => prev + 1);
-    }
+    };
 
+    // applies chosen background (either from upload or ai)
+    // updates parent background state and closes modal
     const onApply = () => {
         let chosen = null;
 
@@ -67,13 +80,16 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
             setSelectedTemplate(null);
             setSelectedImage(chosen);
             setSelectedBackground(chosen);
+            setPreview(null);
+            setAiImage(null);
             setLibraryOpen(false);
-            removeError('visuals');
+            removeError("visuals");
         } else {
-            alert("Please generate or upload an image first");
+            alert("please generate or upload an image first");
         }
-    }
+    };
 
+    // handles pre-defined background template selection
     const onTemplateClick = (id) => {
         const templatePaths = {
             neon: "/templates/neon.jpg",
@@ -86,7 +102,7 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
             setSelectedImage(null);
             setSelectedTemplate(id);
             setSelectedBackground(selectedPath);
-            removeError('background');
+            removeError("background");
         }
     };
 
@@ -146,9 +162,9 @@ export default function Visuals({setVisualiserChoice, setSelectedBackground, isE
                 </div>
 
                 {/* Background launcher + nav */}
-                <div className="card-background" style={{marginBottom: 16}}>
+                <div className="card-background-theme" style={{marginBottom: 16}}>
                     <div className="ch"><b>Background Theme</b></div>
-                    {selectedImage && <img className="chosen-image" src={selectedImage}/>}
+                    {selectedImage && <img className="visuals-chosen-image" src={selectedImage}/>}
                     <button className={isError ? "btn-red" : "btn-blue"} id="openBg" onClick={onLibraryPanelClick}>Select an image</button>
                 </div>
 

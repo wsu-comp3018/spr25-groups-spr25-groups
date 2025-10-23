@@ -37,18 +37,14 @@ p {
     padding-top: var(--gt-topbar-height);
 }
 
-.wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    width: calc(100% - var(--gt-sidebar-width));
-    margin-left: var(--gt-sidebar-width);
-    padding: 0 16px;
-}
-
 @media (max-width: 1024px) {
     .wrap {
         width: 100%;
         margin-left: 0;
         padding: 0 12px;
     }
+}
+
+.route-box {
+    width: 100%;
 }

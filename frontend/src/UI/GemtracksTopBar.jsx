@@ -4,6 +4,7 @@ import menu from "../styles/GemtracksStyles/menu.module.css";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
+// Gemtracks Top Bar (imported from website)
 export default function GemtracksTopBar() {
     return (
         <header className={homeIndex.header}>

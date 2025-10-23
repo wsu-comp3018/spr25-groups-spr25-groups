@@ -6,7 +6,7 @@
 import {useEffect, useMemo, useRef, useState} from "react";
 import "../styles/Lyric.css";
 
-export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, transcription}) {
+export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, transcription, selectedLyric}) {
     const fileClickRef = useRef(null);
     const [error, setError] = useState(null);
 
@@ -250,19 +250,27 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, trans
                     <div className="ch">
                         <b>Align Lyrics</b>
                     </div>
-
+                    {/* current lyric display */}
+                    {(!selectedLyric) && (
+                        <div className="unsaved-warning">You haven’t saved your lyrics yet!</div>
+                    )}
+                    <div id="lyricDisplay" className="lyric-display">
+                        {backgroundUrl && <img src={backgroundUrl} alt="" className="lyric-bg" />}
+                        <div id="currLyric" className="lyric-text">{currentLyric}</div>
+                    </div>
+                    {/* the actual player */}
+                    <audio
+                        id="player"
+                        className="audioPlayer"
+                        ref={playerRef}
+                        controls
+                        src={audioUrl}
+                        onLoadedMetadata={handleLoadedMetadata}
+                        onTimeUpdate={handleTimeUpdate}
+                    />
+                    <button className="btn-save-lyrics" onClick={handleSaveLyrics}>Save Lyrics</button>
                     <div className="ct" style={{marginTop: 16}}>
                         <div style={{marginBottom: 10}}>
-                            {/* the actual player */}
-                            <audio
-                                id="player"
-                                className="audioPlayer"
-                                ref={playerRef}
-                                controls
-                                src={audioUrl}
-                                onLoadedMetadata={handleLoadedMetadata}
-                                onTimeUpdate={handleTimeUpdate}
-                            />
 
                             {/* the dual slider */}
                             <div className="slider-container">
@@ -338,13 +346,6 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, trans
                                     </li>
                                 ))}
                             </ul>
-
-                            {/* current lyric display */}
-                            <div id="lyricDisplay" className="lyric-display">
-                                {backgroundUrl && <img src={backgroundUrl} alt="" className="lyric-bg" />}
-                                <div id="currLyric" className="lyric-text">{currentLyric}</div>
-                            </div>
-                            <button className="btn bS" onClick={handleSaveLyrics}>Save Lyrics</button>
                         </div>
                     </div>
                 </div>

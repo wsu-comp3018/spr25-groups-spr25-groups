@@ -1,6 +1,7 @@
 import {useEffect, useRef} from "react";
 import {createRealTimeBpmProcessor} from "realtime-bpm-analyzer";
 
+// handles audio playback, bpm detection, and stream setup for export.
 export default function AudioEngine(
     {
         audioSource, audioRef, mediaStreamRef,

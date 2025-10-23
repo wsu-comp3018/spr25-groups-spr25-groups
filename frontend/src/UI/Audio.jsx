@@ -4,6 +4,9 @@
 import "../styles/Audio.css";
 import {useRef, useState} from "react";
 
+// upload component
+// handles audio file selection, bpm input, and backend transcription request.
+// validates audio type, updates selected audio url, and sends file to backend api for processing.
 export default function Upload({ setSelectedAudio, setBPM, setTranscription }) {
     const fileClickRef = useRef(null);
     const [error, setError] = useState(null);
