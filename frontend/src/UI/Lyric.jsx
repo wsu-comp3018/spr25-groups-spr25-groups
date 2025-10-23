@@ -271,7 +271,9 @@ export default function Lyrics({audioUrl, setSelectedLyric, backgroundUrl, trans
                     <button className="btn-save-lyrics" onClick={handleSaveLyrics}>Save Lyrics</button>
                     <div className="ct" style={{marginTop: 16}}>
                         <div style={{marginBottom: 10}}>
-
+                                <div className="slider-note">
+                                    Tip: Double click the Start or End label to set a specific time (mm:ss)
+                                </div>
                             {/* the dual slider */}
                             <div className="slider-container">
                                 {/* these are overlayaed on top of each other */}
