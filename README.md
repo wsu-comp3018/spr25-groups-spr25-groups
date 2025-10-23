@@ -1,43 +1,77 @@
-# Gemtracks – Lyric Video Generator (UI Skeleton)
+# Gemtracks – Music Video Generator
 
-This repository contains the **UI skeleton** for the Gemtracks Lyric Video Generator project.  
-It is a **static HTML + CSS prototype** that demonstrates the design layout and user flow without functionality.
+A full-stack web application that generates custom music videos by combining audio tracks with synchronized lyrics, visual effects, AI-generated backgrounds, and customizable logos. The application provides an intuitive interface for creating professional-looking music videos with various visual elements.
 
----
+## 🎵 Features
 
-## Preview
+### Core Functionality
+- **Audio Processing**: Upload and process audio files with real-time BPM detection
+- **Lyric Synchronization**: Parse and display synchronized lyrics (.lrc format supported)
+- **Visual Effects**: Multiple visualizer options that react to audio
+- **AI Background Generation**: Generate custom backgrounds using OpenAI's DALL-E API
+- **Logo Integration**: Add and position custom logos on videos
+- **Video Export**: Render and export complete music videos
 
-![UI Preview](./P1.png)  
-![UI Preview](./P2.png)
+### Advanced Features
+- **Real-time Preview**: Live preview of the final video output
+- **User Authentication**: Mock authentication system with subscription tiers
+- **Responsive Design**: Mobile-friendly interface
+- **Audio Analysis**: Beat detection and tempo analysis
+- **Custom Styling**: Multiple visual themes and customization options
 
----
+## 🛠️ Technology Stack
 
-## Features
-- **Top Navigation**: Logo on the left, Login dropdown on the right.  
-- **Stepper Flow**: 6-step process (Upload → Sync → Visuals → Branding → Preview → Export).  
-- **Upload Section**: Placeholder cards for adding audio and lyric files.  
-- **Visuals & Templates**: Previews for Ring Fire, Waveform, and Equalisers using static images.  
-- **Preview Section**: Shows applied template, visualiser, and brand chips.  
+### Frontend
+- **React 19.1.1**: Modern React with hooks and context
+- **React Router**: Client-side routing
+- **p5.js**: Canvas-based graphics and visualizations
+- **Audiomotion Analyzer**: Advanced audio visualization
+- **Liricle**: Lyric parsing and synchronization
+- **OpenAI Integration**: AI image generation
 
----
+### Backend
+- **Node.js**: Server runtime
+- **Express.js**: Web framework
+- **OpenAI API**: AI image generation
+- **Multer**: File upload handling
+- **Canvas**: Server-side image processing
+- **FFmpeg**: Audio/video processing
 
-## Project Structure
+### Database
+- **MySQL**: User data and session management
+- **TypeScript**: Type-safe database connections
 
-> index.html – main UI skeleton (HTML with embedded CSS)
+## 📁 Project Structure
 
-> README.md – project documentation
+```
+spr25-groups-spr25-groups/
+├── frontend/                 # React frontend application
+│   ├── public/              # Static assets
+│   │   ├── audio-test/      # Test audio files
+│   │   ├── background/      # Background images
+│   │   ├── images/          # UI images
+│   │   ├── lyrics/          # Sample lyric files
+│   │   └── visualisers/     # Visualizer assets
+│   └── src/
+│       ├── auth/            # Authentication components
+│       ├── contexts/        # React contexts
+│       ├── RenderEngine/    # Core video rendering engine
+│       │   ├── components/  # Rendering components
+│       │   └── helper/      # Utility functions
+│       ├── styles/          # CSS stylesheets
+│       └── UI/              # User interface components
+├── Backend/                 # Express.js backend
+├── db/                      # Database configuration
+└── Legacy files/            # Static HTML/CSS files
+```
 
-> Assets folder (assets/) GemtracksLogo.png and User Icon.jpg – branding graphics
-RingFire.png, Waveform.jpg, Equalizer.jpg – visualiser preview images
-page-1-preview.png, page-2-preview.png – extra UI previews for reference. 
+## 🚀 Quick Start
 
-> home-responsive.css – client’s responsive stylesheet (kept for reference, not used)
-
-
-## How to Run
-
-Open **index.html** directly in your browser.  
-> No build tools or server required — this is pure HTML/CSS.
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
+- MySQL database
+- OpenAI API key (for AI image generation)
 
 ---
 
